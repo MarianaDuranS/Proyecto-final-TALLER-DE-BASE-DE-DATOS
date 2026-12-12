@@ -57,7 +57,10 @@ public class Paquete {
 
     @Override
     public String toString() {
-        return "Paquete{" + "numPaquete=" + numPaquete + ", descripcion=" + descripcion + ", contenido=" + contenido + ", precio=" + precio + '}';
+        return "Paquete{" + "numPaquete=" + numPaquete 
+                + ", descripcion=" + descripcion 
+                + ", contenido=" + contenido 
+                + ", precio=" + precio + '}';
     }
     
     

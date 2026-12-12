@@ -98,7 +98,11 @@ public class Cliente {
 
     @Override
     public String toString() {
-        return "Cliente{" + "idCliente=" + idCliente + ", nombre=" + nombre + ", primerAp=" + primerAp + ", segundoAp=" + segundoAp + ", direccion=" + direccion + ", telefono=" + telefono + ", email=" + email + ", tipoCliente=" + tipoCliente + '}';
+        return "Cliente{" + "idCliente=" + idCliente + ", nombre=" 
+                + nombre + ", primerAp=" + primerAp + ", segundoAp=" 
+                + segundoAp + ", direccion=" + direccion + ", telefono=" 
+                + telefono + ", email=" + email + ", tipoCliente=" 
+                + tipoCliente + '}';
     }
     
     

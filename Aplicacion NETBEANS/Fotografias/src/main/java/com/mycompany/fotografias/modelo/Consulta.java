@@ -120,7 +120,11 @@ public class Consulta {
 
     @Override
     public String toString() {
-        return "Consulta{" + "idConsulta=" + idConsulta + ", fechaConsulta=" + fechaConsulta + ", idCliente=" + idCliente + ", servicioSolicitado=" + servicioSolicitado + ", fechaEventoSolicitado=" + fechaEventoSolicitado + ", horaEventoSolicitado=" + horaEventoSolicitado + ", locacion=" + locacion + ", idFotografoTentativo=" + idFotografoTentativo + ", idPaqueteTentativo=" + idPaqueteTentativo + ", estimacion=" + estimacion + '}';
+        return "Consulta{" + "idConsulta=" + idConsulta + ", fechaConsulta=" + fechaConsulta + ", idCliente=" 
+                + idCliente + ", servicioSolicitado=" + servicioSolicitado + ", fechaEventoSolicitado=" 
+                + fechaEventoSolicitado + ", horaEventoSolicitado=" + horaEventoSolicitado + ", locacion=" 
+                + locacion + ", idFotografoTentativo=" + idFotografoTentativo + ", idPaqueteTentativo=" 
+                + idPaqueteTentativo + ", estimacion=" + estimacion + '}';
     }
     
     
