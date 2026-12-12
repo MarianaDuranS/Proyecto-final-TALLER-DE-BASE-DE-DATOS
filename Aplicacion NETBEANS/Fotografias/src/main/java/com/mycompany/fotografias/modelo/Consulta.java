@@ -18,21 +18,21 @@ public class Consulta {
     private String servicioSolicitado;
     private Date fechaEventoSolicitado;
     private Time horaEventoSolicitado;
-    private String location;
+    private String locacion;
     private int idFotografoTentativo;
     private int idPaqueteTentativo;
     private double estimacion;
     
     public Consulta(){}
 
-    public Consulta(int idConsulta, Date fechaConsulta, int idCliente, String servicioSolicitado, Date fechaEventoSolicitado, Time horaEventoSolicitado, String location, int idFotografoTentativo, int idPaqueteTentativo, double estimacion) {
+    public Consulta(int idConsulta, Date fechaConsulta, int idCliente, String servicioSolicitado, Date fechaEventoSolicitado, Time horaEventoSolicitado, String locacion, int idFotografoTentativo, int idPaqueteTentativo, double estimacion) {
         this.idConsulta = idConsulta;
         this.fechaConsulta = fechaConsulta;
         this.idCliente = idCliente;
         this.servicioSolicitado = servicioSolicitado;
         this.fechaEventoSolicitado = fechaEventoSolicitado;
         this.horaEventoSolicitado = horaEventoSolicitado;
-        this.location = location;
+        this.locacion = locacion;
         this.idFotografoTentativo = idFotografoTentativo;
         this.idPaqueteTentativo = idPaqueteTentativo;
         this.estimacion = estimacion;
@@ -86,12 +86,12 @@ public class Consulta {
         this.horaEventoSolicitado = horaEventoSolicitado;
     }
 
-    public String getLocation() {
-        return location;
+    public String getLocacion() {
+        return locacion;
     }
 
-    public void setLocation(String location) {
-        this.location = location;
+    public void setLocacion(String locacion) {
+        this.locacion = locacion;
     }
 
     public int getIdFotografoTentativo() {
@@ -120,7 +120,7 @@ public class Consulta {
 
     @Override
     public String toString() {
-        return "Consulta{" + "idConsulta=" + idConsulta + ", fechaConsulta=" + fechaConsulta + ", idCliente=" + idCliente + ", servicioSolicitado=" + servicioSolicitado + ", fechaEventoSolicitado=" + fechaEventoSolicitado + ", horaEventoSolicitado=" + horaEventoSolicitado + ", location=" + location + ", idFotografoTentativo=" + idFotografoTentativo + ", idPaqueteTentativo=" + idPaqueteTentativo + ", estimacion=" + estimacion + '}';
+        return "Consulta{" + "idConsulta=" + idConsulta + ", fechaConsulta=" + fechaConsulta + ", idCliente=" + idCliente + ", servicioSolicitado=" + servicioSolicitado + ", fechaEventoSolicitado=" + fechaEventoSolicitado + ", horaEventoSolicitado=" + horaEventoSolicitado + ", locacion=" + locacion + ", idFotografoTentativo=" + idFotografoTentativo + ", idPaqueteTentativo=" + idPaqueteTentativo + ", estimacion=" + estimacion + '}';
     }
     
     

@@ -28,10 +28,11 @@ public class PaqueteDAO {
     //ALTAS
     public boolean agregarPaquete(Paquete p){
         String sql ="INSERT INTO paquete(descripcion,contenido,precio)"
-                +"VALUES(?,?,?,?)";
+                +"VALUES(?,?,?)";
         
+        Connection conn = null;
         try{
-        Connection conn= null;
+        conn = conexionBD.getConexion();
         PreparedStatement pstmt = conn.prepareStatement(sql);
         
         pstmt.setString(1, p.getDescripcion());
@@ -69,7 +70,7 @@ public class PaqueteDAO {
     //CAMBIOS
     public boolean modificarPaquete(Paquete p){
         String sql = "UPDATE paquete SET descripcion =?, contenido=?, precio =?"
-                +"WHERE num_paquete=?";
+                +" WHERE num_paquete=?";
         
         Connection conn = null;
         

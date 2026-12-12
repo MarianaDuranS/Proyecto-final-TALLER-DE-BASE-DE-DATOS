@@ -39,7 +39,7 @@ public class FotografoDAO {
             if (f.getSegundoAp() == null || f.getSegundoAp().trim().isEmpty()) {
                 pstmt.setNull(3, java.sql.Types.VARCHAR);
             } else {
-                pstmt.setString(3, f.getTelefono());
+                pstmt.setString(3, f.getSegundoAp());
                 
             }
             pstmt.setString(4, f.getTelefono());

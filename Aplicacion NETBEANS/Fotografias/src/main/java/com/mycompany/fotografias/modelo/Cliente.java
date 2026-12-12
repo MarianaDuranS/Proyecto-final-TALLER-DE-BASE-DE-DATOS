@@ -26,6 +26,7 @@ public class Cliente {
         this.primerAp= primerAp;
         this.segundoAp= segundoAp;
         this.direccion= direccion;
+        this.telefono = telefono;
         this.email = email;
         this.tipoCliente=tipoCliente;
         
