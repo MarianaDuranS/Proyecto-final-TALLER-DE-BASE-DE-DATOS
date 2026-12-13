@@ -140,11 +140,11 @@ public class VentanaAltasClientes extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID Cliente", "Nombre", "Primer Ap", "Segundo Ap", "Direccion", "Telefono", "Tipo Cliente"
+                "ID Cliente", "Nombre", "Primer Apellido", "Segundo Apellido", "Direccion", "Telefono", "Tipo Cliente"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, true, true, true, true, true
+                false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {

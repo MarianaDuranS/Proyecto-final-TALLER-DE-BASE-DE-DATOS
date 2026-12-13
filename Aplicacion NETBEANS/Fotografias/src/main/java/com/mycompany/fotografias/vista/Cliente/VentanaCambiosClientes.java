@@ -257,7 +257,15 @@ public class VentanaCambiosClientes extends javax.swing.JFrame {
             new String [] {
                 "ID Cliente", "Nombre", "Primer Apellido", "Segundo Apellido", "Direccion", "Email", "Telefono", "Tipo Cliente"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane2.setViewportView(jTable2);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);

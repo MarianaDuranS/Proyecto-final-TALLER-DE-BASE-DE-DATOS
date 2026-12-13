@@ -239,7 +239,15 @@ public class VentanaBajasClientes extends javax.swing.JFrame {
             new String [] {
                 "ID Cliente", "Nombre", "Primer Apellido", "Segundo Apellido", "Email", "Telefono", "Tipo Cliente"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
