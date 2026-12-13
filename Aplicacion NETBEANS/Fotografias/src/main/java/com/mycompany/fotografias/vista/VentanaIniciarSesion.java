@@ -48,14 +48,14 @@ public class VentanaIniciarSesion extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Back To School", 0, 36)); // NOI18N
         jLabel2.setText("SESION");
 
-        jLabel3.setFont(new java.awt.Font("Back To School", 0, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Back To School", 0, 24)); // NOI18N
         jLabel3.setText("Usuario");
 
-        jLabel4.setFont(new java.awt.Font("Back To School", 0, 18)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Back To School", 0, 24)); // NOI18N
         jLabel4.setText("Contraseña");
 
-        jButton1.setBackground(new java.awt.Color(153, 153, 0));
-        jButton1.setFont(new java.awt.Font("Franklin Gothic Book", 0, 14)); // NOI18N
+        jButton1.setBackground(new java.awt.Color(204, 204, 0));
+        jButton1.setFont(new java.awt.Font("Agency FB", 1, 18)); // NOI18N
         jButton1.setText("ACEPTAR");
         jButton1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jButton1.addActionListener(new java.awt.event.ActionListener() {
