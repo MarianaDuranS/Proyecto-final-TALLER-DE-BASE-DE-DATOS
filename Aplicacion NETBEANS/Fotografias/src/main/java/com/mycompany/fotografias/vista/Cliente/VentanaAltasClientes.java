@@ -17,6 +17,7 @@ public class VentanaAltasClientes extends javax.swing.JFrame {
      */
     public VentanaAltasClientes() {
         initComponents();
+        configurarTabulacion();
     }
 
     /**
@@ -312,6 +313,21 @@ public class VentanaAltasClientes extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new VentanaAltasClientes().setVisible(true));
     }
 
+    private void configurarTabulacion() {
+        caja_nombre.setNextFocusableComponent(caja_primer_ap);
+        caja_primer_ap.setNextFocusableComponent(caja_segundo_ap);
+        caja_segundo_ap.setNextFocusableComponent(caja_direccion);
+        caja_direccion.setNextFocusableComponent(caja_telefono);
+        caja_telefono.setNextFocusableComponent(caja_email);
+        caja_email.setNextFocusableComponent(combo_tipo_cliente);
+        combo_tipo_cliente.setNextFocusableComponent(btn_guardar);
+        btn_guardar.setNextFocusableComponent(btn_restablecer);
+        btn_restablecer.setNextFocusableComponent(btn_regresar);
+        btn_regresar.setNextFocusableComponent(jTable1);
+        jTable1.setNextFocusableComponent(caja_nombre);
+
+        javax.swing.SwingUtilities.invokeLater(() -> caja_nombre.requestFocus());
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_guardar;
     private javax.swing.JButton btn_regresar;

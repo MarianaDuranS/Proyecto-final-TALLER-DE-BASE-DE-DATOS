@@ -17,6 +17,7 @@ public class VentanaConsultasPaquetes extends javax.swing.JFrame {
      */
     public VentanaConsultasPaquetes() {
         initComponents();
+        configurarTabulacion();
     }
 
     /**
@@ -295,6 +296,18 @@ public class VentanaConsultasPaquetes extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new VentanaConsultasPaquetes().setVisible(true));
     }
 
+    private void configurarTabulacion() {
+        caja_num_paquete.setNextFocusableComponent(caja_descripcion);
+        caja_descripcion.setNextFocusableComponent(caja_contenido);
+        caja_contenido.setNextFocusableComponent(caja_precio);
+        caja_precio.setNextFocusableComponent(btn_buscar);
+        btn_buscar.setNextFocusableComponent(btn_restablecer);
+        btn_restablecer.setNextFocusableComponent(btn_regresar);
+        btn_regresar.setNextFocusableComponent(tabla_paquetes);
+        tabla_paquetes.setNextFocusableComponent(caja_num_paquete);
+
+        javax.swing.SwingUtilities.invokeLater(() -> caja_num_paquete.requestFocus());
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_buscar;
     private javax.swing.JButton btn_regresar;

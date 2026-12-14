@@ -17,6 +17,7 @@ public class VentanaCambiosFotografos extends javax.swing.JFrame {
      */
     public VentanaCambiosFotografos() {
         initComponents();
+        configurarTabulacion();
     }
 
     /**
@@ -337,6 +338,22 @@ public class VentanaCambiosFotografos extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new VentanaCambiosFotografos().setVisible(true));
     }
 
+    private void configurarTabulacion() {
+        caja_id_fotografo.setNextFocusableComponent(btn_buscar);
+        btn_buscar.setNextFocusableComponent(caja_nombre);
+        caja_nombre.setNextFocusableComponent(caja_primer_ap);
+        caja_primer_ap.setNextFocusableComponent(caja_segundo_ap);
+        caja_segundo_ap.setNextFocusableComponent(caja_telefono);
+        caja_telefono.setNextFocusableComponent(caja_direccion);
+        caja_direccion.setNextFocusableComponent(combo_tipo_fotografo);
+        combo_tipo_fotografo.setNextFocusableComponent(btn_guardar);
+        btn_guardar.setNextFocusableComponent(btn_restablecer);
+        btn_restablecer.setNextFocusableComponent(btn_regresar);
+        btn_regresar.setNextFocusableComponent(tabla_fotografos);
+        tabla_fotografos.setNextFocusableComponent(caja_id_fotografo);
+
+        javax.swing.SwingUtilities.invokeLater(() -> caja_id_fotografo.requestFocus());
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_buscar;
     private javax.swing.JButton btn_guardar;

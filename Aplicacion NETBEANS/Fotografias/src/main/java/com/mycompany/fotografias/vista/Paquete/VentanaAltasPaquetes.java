@@ -17,6 +17,7 @@ public class VentanaAltasPaquetes extends javax.swing.JFrame {
      */
     public VentanaAltasPaquetes() {
         initComponents();
+        configurarTabulacion();
     }
 
     /**
@@ -286,6 +287,17 @@ public class VentanaAltasPaquetes extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new VentanaAltasPaquetes().setVisible(true));
     }
 
+    private void configurarTabulacion() {
+        caja_descripcion.setNextFocusableComponent(caja_contenido);
+        caja_contenido.setNextFocusableComponent(caja_precio);
+        caja_precio.setNextFocusableComponent(btn_guardar);
+        btn_guardar.setNextFocusableComponent(btn_restablecer);
+        btn_restablecer.setNextFocusableComponent(btn_regresar);
+        btn_regresar.setNextFocusableComponent(tabla_paquetes);
+        tabla_paquetes.setNextFocusableComponent(caja_descripcion);
+
+        javax.swing.SwingUtilities.invokeLater(() -> caja_descripcion.requestFocus());
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_guardar;
     private javax.swing.JButton btn_regresar;

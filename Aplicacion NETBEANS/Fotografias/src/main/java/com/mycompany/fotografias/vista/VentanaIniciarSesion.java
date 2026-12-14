@@ -17,6 +17,7 @@ public class VentanaIniciarSesion extends javax.swing.JFrame {
      */
     public VentanaIniciarSesion() {
         initComponents();
+        configurarTabulacion();
     }
 
     /**
@@ -194,6 +195,13 @@ public class VentanaIniciarSesion extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new VentanaIniciarSesion().setVisible(true));
     }
 
+    private void configurarTabulacion() {
+        caja_usuario.setNextFocusableComponent(caja_contrasenia);
+        caja_contrasenia.setNextFocusableComponent(btn_aceptar);
+        btn_aceptar.setNextFocusableComponent(caja_usuario);
+
+        javax.swing.SwingUtilities.invokeLater(() -> caja_usuario.requestFocus());
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_aceptar;
     private javax.swing.JPasswordField caja_contrasenia;

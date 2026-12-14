@@ -17,6 +17,7 @@ public class VentanaBajasClientes extends javax.swing.JFrame {
      */
     public VentanaBajasClientes() {
         initComponents();
+        configurarTabulacion();
     }
 
     /**
@@ -350,6 +351,23 @@ public class VentanaBajasClientes extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new VentanaBajasClientes().setVisible(true));
     }
 
+    private void configurarTabulacion() {
+        caja_id_cliente.setNextFocusableComponent(btn_buscar);
+        btn_buscar.setNextFocusableComponent(caja_nombre);
+        caja_nombre.setNextFocusableComponent(caja_primer_ap);
+        caja_primer_ap.setNextFocusableComponent(caja_segundo_ap);
+        caja_segundo_ap.setNextFocusableComponent(caja_direccion);
+        caja_direccion.setNextFocusableComponent(caja_telefono);
+        caja_telefono.setNextFocusableComponent(caja_email);
+        caja_email.setNextFocusableComponent(combo_tipo_cliente);
+        combo_tipo_cliente.setNextFocusableComponent(btn_eliminar);
+        btn_eliminar.setNextFocusableComponent(btn_restablecer);
+        btn_restablecer.setNextFocusableComponent(btn_regresar);
+        btn_regresar.setNextFocusableComponent(tabla_clientes);
+        tabla_clientes.setNextFocusableComponent(caja_id_cliente);
+
+        javax.swing.SwingUtilities.invokeLater(() -> caja_id_cliente.requestFocus());
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_buscar;
     private javax.swing.JButton btn_eliminar;
