@@ -4,6 +4,11 @@
  */
 package com.mycompany.fotografias.vista.Fotografo;
 
+import com.mycompany.fotografias.controlador.FotografoDAO;
+import com.mycompany.fotografias.modelo.Fotografo;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author maria
@@ -18,6 +23,10 @@ public class VentanaAltasFotografos extends javax.swing.JFrame {
     public VentanaAltasFotografos() {
         initComponents();
         configurarTabulacion();
+        configurarComboTipoFotografo();
+        cargarTablaFotografos();
+        btn_guardar.addActionListener(e -> guardarFotografo());
+        btn_restablecer.addActionListener(e -> limpiarCampos());
     }
 
     /**
@@ -345,6 +354,97 @@ public class VentanaAltasFotografos extends javax.swing.JFrame {
         tabla_fotografos.setNextFocusableComponent(caja_nombre);
 
         javax.swing.SwingUtilities.invokeLater(() -> caja_nombre.requestFocus());
+    }
+    
+    private void configurarComboTipoFotografo() {
+        combo_tipo_fotografo.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"Propietaria", "Planta", "Independiente"}));
+    }
+
+    private void cargarTablaFotografos() {
+        DefaultTableModel modelo = new DefaultTableModel(
+                new String[]{"ID", "Nombre", "Primer apellido", "Segundo apellido",
+                    "Teléfono", "Dirección", "Tipo"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        List<Fotografo> fotografos = new FotografoDAO().obtenerTodosLosFotografos();
+        for (Fotografo f : fotografos) {
+            modelo.addRow(new Object[]{
+                f.getIdFotografo(), f.getNombre(), f.getPrimerAp(), f.getSegundoAp(),
+                f.getTelefono(), f.getDireccion(), f.getTipoFotografo()
+            });
+        }
+        tabla_fotografos.setModel(modelo);
+    }
+
+    private void guardarFotografo() {
+        String nombre = caja_nombre.getText().trim();
+        String primerAp = caja_primer_ap.getText().trim();
+        String segundoAp = caja_segundo_ap.getText().trim();
+        String telefono = caja_telefono.getText().trim();
+        String direccion = caja_direccion.getText().trim();
+        String tipo = String.valueOf(combo_tipo_fotografo.getSelectedItem());
+        String soloLetras = "^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$";
+
+        if (nombre.isEmpty() || primerAp.isEmpty()
+                || telefono.isEmpty() || direccion.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Completa los campos obligatorios.");
+            return;
+        }
+
+        if (!nombre.matches(soloLetras)
+                || !primerAp.matches(soloLetras)
+                || (!segundoAp.isEmpty() && !segundoAp.matches(soloLetras))) {
+            JOptionPane.showMessageDialog(this,
+                    "El nombre y los apellidos solo deben contener letras.");
+            return;
+        }
+
+        if (nombre.replace(" ", "").length() < 3
+                || primerAp.replace(" ", "").length() < 3
+                || (!segundoAp.isEmpty()
+                && segundoAp.replace(" ", "").length() < 3)) {
+            JOptionPane.showMessageDialog(this,
+                    "El nombre y los apellidos deben tener minimo 3 letras.");
+            return;
+        }
+
+        if (!telefono.matches("\\d{10}")) {
+            JOptionPane.showMessageDialog(this,
+                    "El telefono debe tener exactamente 10 digitos numericos.");
+            return;
+        }
+
+        Fotografo fotografo = new Fotografo();
+        fotografo.setNombre(nombre);
+        fotografo.setPrimerAp(primerAp);
+        fotografo.setSegundoAp(segundoAp.isEmpty() ? null : segundoAp);
+        fotografo.setTelefono(telefono);
+        fotografo.setDireccion(direccion);
+        fotografo.setTipoFotografo(tipo);
+
+        if (new FotografoDAO().agregarFotografo(fotografo)) {
+            JOptionPane.showMessageDialog(this, "Fotografo guardado correctamente.");
+            limpiarCampos();
+            cargarTablaFotografos();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "No se pudo guardar. Revisa que el telefono no este repetido.");
+        }
+    }
+
+    private void limpiarCampos() {
+        caja_nombre.setText("");
+        caja_primer_ap.setText("");
+        caja_segundo_ap.setText("");
+        caja_telefono.setText("");
+        caja_direccion.setText("");
+        combo_tipo_fotografo.setSelectedIndex(0);
+        caja_nombre.requestFocus();
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_guardar;
