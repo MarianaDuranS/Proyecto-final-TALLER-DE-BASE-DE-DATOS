@@ -179,6 +179,11 @@ public class VentanaAltasFotografos extends javax.swing.JFrame {
         btn_regresar.setBackground(new java.awt.Color(204, 204, 0));
         btn_regresar.setFont(new java.awt.Font("Agency FB", 1, 18)); // NOI18N
         btn_regresar.setText("REGRESAR");
+        btn_regresar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_regresarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -294,6 +299,13 @@ public class VentanaAltasFotografos extends javax.swing.JFrame {
     private void caja_primer_apActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_caja_primer_apActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_caja_primer_apActionPerformed
+
+    private void btn_regresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_regresarActionPerformed
+       com.mycompany.fotografias.vista.VentanaInicio ventanaMenu = new com.mycompany.fotografias.vista.VentanaInicio();
+        ventanaMenu.setVisible(true);
+        ventanaMenu.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_btn_regresarActionPerformed
 
     /**
      * @param args the command line arguments

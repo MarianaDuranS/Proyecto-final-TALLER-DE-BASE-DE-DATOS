@@ -273,7 +273,10 @@ public class VentanaAltasClientes extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btn_regresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_regresarActionPerformed
-        // TODO add your handling code here:
+       com.mycompany.fotografias.vista.VentanaInicio ventanaMenu = new com.mycompany.fotografias.vista.VentanaInicio();
+        ventanaMenu.setVisible(true);
+        ventanaMenu.setLocationRelativeTo(null);
+        this.dispose();
     }//GEN-LAST:event_btn_regresarActionPerformed
 
     private void caja_nombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_caja_nombreActionPerformed

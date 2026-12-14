@@ -129,6 +129,11 @@ public class VentanaBajasClientes extends javax.swing.JFrame {
         btn_regresar.setBackground(new java.awt.Color(204, 204, 0));
         btn_regresar.setFont(new java.awt.Font("Agency FB", 1, 14)); // NOI18N
         btn_regresar.setText("REGRESAR");
+        btn_regresar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_regresarActionPerformed(evt);
+            }
+        });
 
         combo_tipo_cliente.setFont(new java.awt.Font("Back To School", 0, 18)); // NOI18N
         combo_tipo_cliente.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
@@ -312,6 +317,13 @@ public class VentanaBajasClientes extends javax.swing.JFrame {
     private void btn_buscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_buscarActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btn_buscarActionPerformed
+
+    private void btn_regresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_regresarActionPerformed
+        com.mycompany.fotografias.vista.VentanaInicio ventanaMenu = new com.mycompany.fotografias.vista.VentanaInicio();
+        ventanaMenu.setVisible(true);
+        ventanaMenu.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_btn_regresarActionPerformed
 
     /**
      * @param args the command line arguments
