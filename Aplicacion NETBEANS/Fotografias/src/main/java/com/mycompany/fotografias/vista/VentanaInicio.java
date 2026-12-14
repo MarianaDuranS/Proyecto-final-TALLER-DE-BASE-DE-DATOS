@@ -106,15 +106,35 @@ public class VentanaInicio extends javax.swing.JFrame {
         jMenuClientes.setText("Clientes");
 
         itemAltasClientes.setText("Agregar Cliente");
+        itemAltasClientes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemAltasClientesActionPerformed(evt);
+            }
+        });
         jMenuClientes.add(itemAltasClientes);
 
         itemBajasClientes.setText("Eliminar Cliente");
+        itemBajasClientes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemBajasClientesActionPerformed(evt);
+            }
+        });
         jMenuClientes.add(itemBajasClientes);
 
         itemCambiosClientes.setText("Modificar Cliente");
+        itemCambiosClientes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemCambiosClientesActionPerformed(evt);
+            }
+        });
         jMenuClientes.add(itemCambiosClientes);
 
         itemConsultasClientes.setText("Consultar Cliente");
+        itemConsultasClientes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemConsultasClientesActionPerformed(evt);
+            }
+        });
         jMenuClientes.add(itemConsultasClientes);
 
         jMenuBar1.add(jMenuClientes);
@@ -122,15 +142,35 @@ public class VentanaInicio extends javax.swing.JFrame {
         jMenuFotografos.setText("Fotografos");
 
         itemAltasFotografos.setText("Agregar Fotografo");
+        itemAltasFotografos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemAltasFotografosActionPerformed(evt);
+            }
+        });
         jMenuFotografos.add(itemAltasFotografos);
 
         itemBajasFotografos.setText("Eliminar Fotografo");
+        itemBajasFotografos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemBajasFotografosActionPerformed(evt);
+            }
+        });
         jMenuFotografos.add(itemBajasFotografos);
 
         itemCambiosFotografos.setText("Modificar Fotografo");
+        itemCambiosFotografos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemCambiosFotografosActionPerformed(evt);
+            }
+        });
         jMenuFotografos.add(itemCambiosFotografos);
 
         itemConsultasFotografos.setText("Consultar Fotografo");
+        itemConsultasFotografos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemConsultasFotografosActionPerformed(evt);
+            }
+        });
         jMenuFotografos.add(itemConsultasFotografos);
 
         jMenuBar1.add(jMenuFotografos);
@@ -138,15 +178,35 @@ public class VentanaInicio extends javax.swing.JFrame {
         jMenuPaquetes.setText("Paquetes");
 
         itemAltasPaquetes.setText("Agregar Paquete");
+        itemAltasPaquetes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemAltasPaquetesActionPerformed(evt);
+            }
+        });
         jMenuPaquetes.add(itemAltasPaquetes);
 
         itemBajasPaquetes.setText("Eliminar Paquete");
+        itemBajasPaquetes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemBajasPaquetesActionPerformed(evt);
+            }
+        });
         jMenuPaquetes.add(itemBajasPaquetes);
 
         itemCambiosPaquetes.setText("Modificar Paquete");
+        itemCambiosPaquetes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemCambiosPaquetesActionPerformed(evt);
+            }
+        });
         jMenuPaquetes.add(itemCambiosPaquetes);
 
         itemConsultasPaquetes.setText("Consultar Paquete");
+        itemConsultasPaquetes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemConsultasPaquetesActionPerformed(evt);
+            }
+        });
         jMenuPaquetes.add(itemConsultasPaquetes);
 
         jMenuBar1.add(jMenuPaquetes);
@@ -191,6 +251,90 @@ public class VentanaInicio extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void itemAltasClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemAltasClientesActionPerformed
+        com.mycompany.fotografias.vista.Cliente.VentanaAltasClientes ventanaAltaCliente = new com.mycompany.fotografias.vista.Cliente.VentanaAltasClientes();
+        ventanaAltaCliente.setVisible(true);
+        ventanaAltaCliente.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemAltasClientesActionPerformed
+
+    private void itemBajasClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemBajasClientesActionPerformed
+       com.mycompany.fotografias.vista.Cliente.VentanaBajasClientes ventanaBajaCliente = new com.mycompany.fotografias.vista.Cliente.VentanaBajasClientes();
+        ventanaBajaCliente.setVisible(true);
+        ventanaBajaCliente.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemBajasClientesActionPerformed
+
+    private void itemCambiosClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemCambiosClientesActionPerformed
+        com.mycompany.fotografias.vista.Cliente.VentanaCambiosClientes ventanaCambioCliente = new com.mycompany.fotografias.vista.Cliente.VentanaCambiosClientes();
+        ventanaCambioCliente.setVisible(true);
+        ventanaCambioCliente.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemCambiosClientesActionPerformed
+
+    private void itemConsultasClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemConsultasClientesActionPerformed
+       com.mycompany.fotografias.vista.Cliente.VentanaConsultasClientes ventanaConsultaCliente = new com.mycompany.fotografias.vista.Cliente.VentanaConsultasClientes();
+        ventanaConsultaCliente.setVisible(true);
+        ventanaConsultaCliente.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemConsultasClientesActionPerformed
+
+    private void itemAltasFotografosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemAltasFotografosActionPerformed
+        com.mycompany.fotografias.vista.Fotografo.VentanaAltasFotografos ventanaAltaFotografo = new com.mycompany.fotografias.vista.Fotografo.VentanaAltasFotografos();
+        ventanaAltaFotografo.setVisible(true);
+        ventanaAltaFotografo.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemAltasFotografosActionPerformed
+
+    private void itemBajasFotografosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemBajasFotografosActionPerformed
+        com.mycompany.fotografias.vista.Fotografo.VentanaBajasFotografos ventanaBajaFotografo = new com.mycompany.fotografias.vista.Fotografo.VentanaBajasFotografos();
+        ventanaBajaFotografo.setVisible(true);
+        ventanaBajaFotografo.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemBajasFotografosActionPerformed
+
+    private void itemCambiosFotografosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemCambiosFotografosActionPerformed
+        com.mycompany.fotografias.vista.Fotografo.VentanaCambiosFotografos ventanaCambioFotografo = new com.mycompany.fotografias.vista.Fotografo.VentanaCambiosFotografos();
+        ventanaCambioFotografo.setVisible(true);
+        ventanaCambioFotografo.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemCambiosFotografosActionPerformed
+
+    private void itemConsultasFotografosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemConsultasFotografosActionPerformed
+        com.mycompany.fotografias.vista.Fotografo.VentanaConsultasFotografos ventanaConsultaFotografo = new com.mycompany.fotografias.vista.Fotografo.VentanaConsultasFotografos();
+        ventanaConsultaFotografo.setVisible(true);
+        ventanaConsultaFotografo.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemConsultasFotografosActionPerformed
+
+    private void itemAltasPaquetesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemAltasPaquetesActionPerformed
+        com.mycompany.fotografias.vista.Paquete.VentanaAltasPaquetes ventanaAltaPaquete = new com.mycompany.fotografias.vista.Paquete.VentanaAltasPaquetes();
+        ventanaAltaPaquete.setVisible(true);
+        ventanaAltaPaquete.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemAltasPaquetesActionPerformed
+
+    private void itemBajasPaquetesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemBajasPaquetesActionPerformed
+        com.mycompany.fotografias.vista.Paquete.VentanaBajasPaquetes ventanaBajaPaquete = new com.mycompany.fotografias.vista.Paquete.VentanaBajasPaquetes();
+        ventanaBajaPaquete.setVisible(true);
+        ventanaBajaPaquete.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemBajasPaquetesActionPerformed
+
+    private void itemCambiosPaquetesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemCambiosPaquetesActionPerformed
+        com.mycompany.fotografias.vista.Paquete.VentanaCambiosPaquetes ventanaCambioPaquete = new com.mycompany.fotografias.vista.Paquete.VentanaCambiosPaquetes();
+        ventanaCambioPaquete.setVisible(true);
+        ventanaCambioPaquete.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemCambiosPaquetesActionPerformed
+
+    private void itemConsultasPaquetesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemConsultasPaquetesActionPerformed
+       com.mycompany.fotografias.vista.Paquete.VentanaConsultasPaquetes ventanaConsultaPaquete = new com.mycompany.fotografias.vista.Paquete.VentanaConsultasPaquetes();
+        ventanaConsultaPaquete.setVisible(true);
+        ventanaConsultaPaquete.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemConsultasPaquetesActionPerformed
 
     /**
      * @param args the command line arguments
