@@ -18,11 +18,6 @@ import java.util.List;
  * @author maria
  */
 public class ConsultaDAO {
-    private final ConexionBD conexionBD;
-    
-    public ConsultaDAO(){
-        this.conexionBD = new ConexionBD();
-    }
     
     //ALTAS
     public boolean agregarConsultaEvento(Consulta c){
@@ -31,10 +26,8 @@ public class ConsultaDAO {
                 + "id_fotografo_tentativo, id_paquete_tentativo, estimacion) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         
-        Connection conn = null;
-        try{
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)){
             
             pstmt.setDate(1, c.getFechaConsulta());
             pstmt.setInt(2, c.getIdCliente());
@@ -46,29 +39,23 @@ public class ConsultaDAO {
             pstmt.setInt(8, c.getIdPaqueteTentativo());
             pstmt.setDouble(9, c.getEstimacion());
             
-            int filasAfectadas = pstmt.executeUpdate();
-            pstmt.close();
-            return filasAfectadas>0;
+            return pstmt.executeUpdate()>0;
            
         }catch(SQLException e){
             System.out.println("Error al agregar la consulta"+e.getMessage());
             return false;
         }
-  
+   
     }
     //BAJAS
     public boolean eliminarConsultaEvento(int idConsulta){
         String sql="DELETE FROM consulta WHERE id_consulta = ?";
         
-        Connection conn=null;
-        try{
-            conn= conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)){
             pstmt.setInt(1,idConsulta);
             
-            int filasAfectadas = pstmt.executeUpdate();
-            pstmt.close();
-            return filasAfectadas>0;
+            return pstmt.executeUpdate()>0;
             
         }catch(SQLException e){
             System.out.println("Error al eliminar lan consulta: " + e.getMessage());
@@ -83,10 +70,8 @@ public class ConsultaDAO {
                    + "id_paquete_tentativo = ?, estimacion = ? "
                    + "WHERE id_consulta = ?";
         
-        Connection conn = null;
-        try {
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setDate(1, c.getFechaConsulta());
             pstmt.setInt(2, c.getIdCliente());
@@ -99,9 +84,7 @@ public class ConsultaDAO {
             pstmt.setDouble(9, c.getEstimacion());
             pstmt.setInt(10, c.getIdConsulta());
             
-            int filasAfectadas = pstmt.executeUpdate();
-            pstmt.close();
-            return filasAfectadas > 0;
+            return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
             System.out.println("Error al modificar consulta: " + e.getMessage());
@@ -117,11 +100,9 @@ public class ConsultaDAO {
                    + "id_fotografo_tentativo, id_paquete_tentativo, estimacion "
                    + "FROM consulta ORDER BY fecha_consulta DESC";
         
-        Connection conn = null;
-        try{
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
-            ResultSet rs = pstmt.executeQuery();
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()){
             
             while (rs.next()) {
                 Consulta c = new Consulta();
@@ -138,8 +119,6 @@ public class ConsultaDAO {
                 
                 listaConsultasEventos.add(c);
             }
-            rs.close();
-            pstmt.close();
         }catch(SQLException e){
             System.out.println("Error al mostrar las consulta: " + e.getMessage());
         }
@@ -152,29 +131,26 @@ public class ConsultaDAO {
                 + "FROM consulta WHERE id_consulta = ?";
         
         Consulta c =null;
-        Connection conn = null;
         
-        try{
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)){
             pstmt.setInt(1,idConsulta);
             
-            ResultSet rs = pstmt.executeQuery();
-            if (rs.next()) {
-                c = new Consulta();
-                c.setIdConsulta(rs.getInt("id_consulta"));
-                c.setFechaConsulta(rs.getDate("fecha_consulta"));
-                c.setIdCliente(rs.getInt("id_cliente"));
-                c.setServicioSolicitado(rs.getString("servicio_solicitado"));
-                c.setFechaEventoSolicitado(rs.getDate("fecha_evento_solicitado"));
-                c.setHoraEventoSolicitado(rs.getTime("hora_evento_solicitado"));
-                c.setLocacion(rs.getString("locacion"));
-                c.setIdFotografoTentativo(rs.getInt("id_fotografo_tentativo"));
-                c.setIdPaqueteTentativo(rs.getInt("id_paquete_tentativo"));
-                c.setEstimacion(rs.getDouble("estimacion"));
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    c = new Consulta();
+                    c.setIdConsulta(rs.getInt("id_consulta"));
+                    c.setFechaConsulta(rs.getDate("fecha_consulta"));
+                    c.setIdCliente(rs.getInt("id_cliente"));
+                    c.setServicioSolicitado(rs.getString("servicio_solicitado"));
+                    c.setFechaEventoSolicitado(rs.getDate("fecha_evento_solicitado"));
+                    c.setHoraEventoSolicitado(rs.getTime("hora_evento_solicitado"));
+                    c.setLocacion(rs.getString("locacion"));
+                    c.setIdFotografoTentativo(rs.getInt("id_fotografo_tentativo"));
+                    c.setIdPaqueteTentativo(rs.getInt("id_paquete_tentativo"));
+                    c.setEstimacion(rs.getDouble("estimacion"));
+                }
             }
-            rs.close();
-            pstmt.close();
             
         }catch(SQLException e){
             System.out.println("Errror al obtener consulta por ID"+e.getMessage());

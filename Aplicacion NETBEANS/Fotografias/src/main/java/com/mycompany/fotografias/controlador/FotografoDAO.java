@@ -17,21 +17,14 @@ import java.util.List;
  * @author maria
  */
 public class FotografoDAO {
-    private final ConexionBD conexionBD;
-    
-    public FotografoDAO(){
-    this.conexionBD = new ConexionBD();
-    }
     
     //ALTAS
     public boolean agregarFotografo(Fotografo f) {
         String sql = "INSERT INTO fotografo (nombre, primer_ap, segundo_ap, telefono, direccion, tipo_fotografo) "
                    + "VALUES (?, ?, ?, ?, ?, ?)";
         
-        Connection conn = null;
-        try {
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, f.getNombre());
             pstmt.setString(2, f.getPrimerAp());
@@ -40,15 +33,12 @@ public class FotografoDAO {
                 pstmt.setNull(3, java.sql.Types.VARCHAR);
             } else {
                 pstmt.setString(3, f.getSegundoAp());
-                
             }
             pstmt.setString(4, f.getTelefono());
             pstmt.setString(5, f.getDireccion());
             pstmt.setString(6, f.getTipoFotografo());
             
-            int filasAfectadas = pstmt.executeUpdate();
-            pstmt.close();
-            return filasAfectadas > 0;
+            return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
             System.out.println("Error al agregar fotografo: " + e.getMessage());
@@ -58,15 +48,10 @@ public class FotografoDAO {
     //BAJAS
     public boolean eliminarFotografo(int idFotografo) {
         String sql = "DELETE FROM fotografo WHERE id_fotografo = ?";
-        Connection conn = null;
-        try {
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, idFotografo);
-            
-            int filasAfectadas = pstmt.executeUpdate();
-            pstmt.close();
-            return filasAfectadas > 0;
+            return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
             System.out.println("Error al eliminar fotografo: " + e.getMessage());
@@ -78,10 +63,8 @@ public class FotografoDAO {
         String sql = "UPDATE fotografo SET nombre = ?, primer_ap = ?, segundo_ap = ?, "
                    + "telefono = ?, direccion = ?, tipo_fotografo = ? "
                    + "WHERE id_fotografo = ?";
-        Connection conn = null;
-        try {
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, f.getNombre());
             pstmt.setString(2, f.getPrimerAp());
@@ -92,14 +75,12 @@ public class FotografoDAO {
                 pstmt.setString(3, f.getSegundoAp());
             }
             
-             pstmt.setString(4, f.getTelefono());
+            pstmt.setString(4, f.getTelefono());
             pstmt.setString(5, f.getDireccion());
             pstmt.setString(6, f.getTipoFotografo());
             pstmt.setInt(7, f.getIdFotografo());
             
-            int filasAfectadas = pstmt.executeUpdate();
-            pstmt.close();
-            return filasAfectadas > 0;
+            return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
             System.err.println("Error al modificar fotografo: " + e.getMessage());
@@ -111,11 +92,9 @@ public class FotografoDAO {
         List<Fotografo> listaFotografos = new ArrayList<>();
         String sql = "SELECT id_fotografo, nombre, primer_ap, segundo_ap, telefono, direccion, tipo_fotografo "
                    + "FROM fotografo ORDER BY primer_ap ASC";
-        Connection conn = null;
-        try {
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
-            ResultSet rs = pstmt.executeQuery();
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
                 Fotografo f = new Fotografo();
@@ -129,8 +108,6 @@ public class FotografoDAO {
                 
                 listaFotografos.add(f);
             }
-            rs.close();
-            pstmt.close();
         } catch (SQLException e) {
             System.err.println("Error al consultar fotografos: " + e.getMessage());
         }
@@ -141,25 +118,22 @@ public class FotografoDAO {
         String sql = "SELECT id_fotografo, nombre, primer_ap, segundo_ap, telefono, direccion, tipo_fotografo "
                    + "FROM fotografo WHERE id_fotografo = ?";
         Fotografo f = null;
-        Connection conn = null;
-        try {
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, idFotografo);
             
-            ResultSet rs = pstmt.executeQuery();
-            if (rs.next()) {
-                f = new Fotografo();
-                f.setIdFotografo(rs.getInt("id_fotografo"));
-                f.setNombre(rs.getString("nombre"));
-                f.setPrimerAp(rs.getString("primer_ap"));
-                f.setSegundoAp(rs.getString("segundo_ap"));
-                f.setTelefono(rs.getString("telefono"));
-                f.setDireccion(rs.getString("direccion"));
-                f.setTipoFotografo(rs.getString("tipo_fotografo"));
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    f = new Fotografo();
+                    f.setIdFotografo(rs.getInt("id_fotografo"));
+                    f.setNombre(rs.getString("nombre"));
+                    f.setPrimerAp(rs.getString("primer_ap"));
+                    f.setSegundoAp(rs.getString("segundo_ap"));
+                    f.setTelefono(rs.getString("telefono"));
+                    f.setDireccion(rs.getString("direccion"));
+                    f.setTipoFotografo(rs.getString("tipo_fotografo"));
+                }
             }
-            rs.close();
-            pstmt.close();
         } catch (SQLException e) {
             System.err.println("Error al obtener fotografo por ID: " + e.getMessage());
         }

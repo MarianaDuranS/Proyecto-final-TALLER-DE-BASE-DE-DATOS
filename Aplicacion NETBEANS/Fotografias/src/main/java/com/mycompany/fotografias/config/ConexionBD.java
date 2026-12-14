@@ -17,32 +17,7 @@ public class ConexionBD {
     private static final String USUARIO = "Fotografias";
     private static final String PASSWORD = "carmelo";
     
-    private Connection conexion;
-    
-    public ConexionBD(){
-        
-        try{
-        conexion = DriverManager.getConnection(URL, USUARIO, PASSWORD);
-            System.out.println("CONEXION EXITOSA");
-        }catch(SQLException e){
-            System.out.println("Error en la conexion"+e.getMessage());
-        }
-    }
-    
-    public Connection getConexion(){
-        return conexion;
-    }
-    
-    public void cerrarConexion(){
-        
-        try{
-            if(conexion != null && !conexion.isClosed()){
-                conexion.close();
-                System.out.println("Conexion cerrada correctamente");
-            }
-        }catch(SQLException e){
-           System.out.println("Error al cerrar la conexion"+e.getMessage());
-        }
-       
+    public static Connection getConexion() throws SQLException {
+        return DriverManager.getConnection(URL, USUARIO, PASSWORD);
     }
 }

@@ -18,21 +18,13 @@ import java.util.List;
  */
 public class ClienteDAO {
     
-    private final ConexionBD conexionBD;
-
-    public ClienteDAO() {
-        this.conexionBD = new ConexionBD();
-    }
-    
     //ALTAS
     public boolean agregarCliente(Cliente c) {
         String sql = "INSERT INTO clientes (nombre, primer_ap, segundo_ap, direccion, telefono, email, tipo_cliente) "
                    + "VALUES (?, ?, ?, ?, ?, ?, ?)";
         
-        Connection conn = null;
-        try {
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, c.getNombre());
             pstmt.setString(2, c.getPrimerAp());
@@ -48,9 +40,7 @@ public class ClienteDAO {
             pstmt.setString(6, c.getEmail());
             pstmt.setString(7, c.getTipoCliente());
             
-            int filasAfectadas = pstmt.executeUpdate();
-            pstmt.close();
-            return filasAfectadas > 0;
+            return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
             System.out.println("Error al agregar cliente"+e.getMessage());
@@ -60,15 +50,10 @@ public class ClienteDAO {
     //BAJAS
    public boolean eliminarCliente(int idCliente) {
         String sql = "DELETE FROM clientes WHERE id_cliente = ?";
-        Connection conn = null;
-        try {
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, idCliente);
-            
-            int filasAfectadas = pstmt.executeUpdate();
-            pstmt.close();
-            return filasAfectadas > 0;
+            return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
             System.out.println("Error al eliminar cliente" + e.getMessage());
@@ -80,10 +65,8 @@ public class ClienteDAO {
         String sql = "UPDATE clientes SET nombre = ?, primer_ap = ?, segundo_ap = ?, "
                    + "direccion = ?, telefono = ?, email = ?, tipo_cliente = ? "
                    + "WHERE id_cliente = ?";
-        Connection conn = null;
-        try {
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, c.getNombre());
             pstmt.setString(2, c.getPrimerAp());
@@ -100,9 +83,7 @@ public class ClienteDAO {
             pstmt.setString(7, c.getTipoCliente());
             pstmt.setInt(8, c.getIdCliente());
             
-            int filasAfectadas = pstmt.executeUpdate();
-            pstmt.close();
-            return filasAfectadas > 0;
+            return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
             System.err.println("Error al modificar cliente" + e.getMessage());
@@ -114,11 +95,9 @@ public class ClienteDAO {
         List<Cliente> listaClientes = new ArrayList<>();
         String sql = "SELECT id_cliente, nombre, primer_ap, segundo_ap, direccion, telefono, email, tipo_cliente "
                    + "FROM clientes ORDER BY primer_ap ASC";
-        Connection conn = null;
-        try {
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
-            ResultSet rs = pstmt.executeQuery();
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
                 Cliente c = new Cliente();
@@ -133,8 +112,6 @@ public class ClienteDAO {
 
                 listaClientes.add(c);
             }
-            rs.close();
-            pstmt.close();
         } catch (SQLException e) {
             System.err.println("Error al consultar clientes" + e.getMessage());
         }
@@ -146,26 +123,23 @@ public class ClienteDAO {
         String sql = "SELECT id_cliente, nombre, primer_ap, segundo_ap, direccion, telefono, email, tipo_cliente "
                    + "FROM clientes WHERE id_cliente = ?";
         Cliente c = null;
-        Connection conn = null;
-        try {
-            conn = conexionBD.getConexion();
-            PreparedStatement pstmt = conn.prepareStatement(sql);
+        try (Connection conn = ConexionBD.getConexion();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, idCliente);
             
-            ResultSet rs = pstmt.executeQuery();
-            if (rs.next()) {
-                c = new Cliente();
-                c.setIdCliente(rs.getInt("id_cliente"));
-                c.setNombre(rs.getString("nombre"));
-                c.setPrimerAp(rs.getString("primer_ap"));
-                c.setSegundoAp(rs.getString("segundo_ap"));
-                c.setDireccion(rs.getString("direccion"));
-                c.setTelefono(rs.getString("telefono"));
-                c.setEmail(rs.getString("email"));
-                c.setTipoCliente(rs.getString("tipo_cliente"));
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    c = new Cliente();
+                    c.setIdCliente(rs.getInt("id_cliente"));
+                    c.setNombre(rs.getString("nombre"));
+                    c.setPrimerAp(rs.getString("primer_ap"));
+                    c.setSegundoAp(rs.getString("segundo_ap"));
+                    c.setDireccion(rs.getString("direccion"));
+                    c.setTelefono(rs.getString("telefono"));
+                    c.setEmail(rs.getString("email"));
+                    c.setTipoCliente(rs.getString("tipo_cliente"));
+                }
             }
-            rs.close();
-            pstmt.close();
         } catch (SQLException e) {
             System.err.println("Error al obtener cliente por ID: " + e.getMessage());
         }
