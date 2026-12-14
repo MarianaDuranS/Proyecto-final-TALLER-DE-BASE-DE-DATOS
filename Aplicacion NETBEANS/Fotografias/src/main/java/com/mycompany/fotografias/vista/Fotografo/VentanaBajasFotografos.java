@@ -42,11 +42,11 @@ public class VentanaBajasFotografos extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         combo_tipo_fotografo = new javax.swing.JComboBox<>();
         caja_direccion = new javax.swing.JTextField();
-        caja_telefono = new javax.swing.JTextField();
         caja_segundo_ap = new javax.swing.JTextField();
         caja_primer_ap = new javax.swing.JTextField();
         caja_nombre = new javax.swing.JTextField();
         caja_id_fotografo = new javax.swing.JTextField();
+        caja_telefono = new javax.swing.JFormattedTextField();
         jPanel4 = new javax.swing.JPanel();
         btn_buscar = new javax.swing.JButton();
         btn_eliminar = new javax.swing.JButton();
@@ -127,11 +127,15 @@ public class VentanaBajasFotografos extends javax.swing.JFrame {
                             .addComponent(jLabel8)
                             .addComponent(jLabel7)
                             .addComponent(jLabel6))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(combo_tipo_fotografo, 0, 150, Short.MAX_VALUE)
-                            .addComponent(caja_direccion)
-                            .addComponent(caja_telefono)))
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(combo_tipo_fotografo, 0, 150, Short.MAX_VALUE)
+                                    .addComponent(caja_direccion)))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(caja_telefono, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel5)
@@ -145,7 +149,7 @@ public class VentanaBajasFotografos extends javax.swing.JFrame {
                             .addComponent(caja_nombre)
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addComponent(caja_id_fotografo, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 32, Short.MAX_VALUE)))))
+                                .addGap(0, 0, Short.MAX_VALUE)))))
                 .addContainerGap(94, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -168,9 +172,11 @@ public class VentanaBajasFotografos extends javax.swing.JFrame {
                     .addComponent(jLabel5)
                     .addComponent(caja_segundo_ap, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jLabel6)
-                    .addComponent(caja_telefono, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(1, 1, 1)
+                        .addComponent(caja_telefono)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
@@ -374,7 +380,7 @@ public class VentanaBajasFotografos extends javax.swing.JFrame {
     private javax.swing.JTextField caja_nombre;
     private javax.swing.JTextField caja_primer_ap;
     private javax.swing.JTextField caja_segundo_ap;
-    private javax.swing.JTextField caja_telefono;
+    private javax.swing.JFormattedTextField caja_telefono;
     private javax.swing.JComboBox<String> combo_tipo_fotografo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

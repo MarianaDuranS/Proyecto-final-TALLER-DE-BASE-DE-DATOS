@@ -134,10 +134,12 @@
                           <Component id="jLabel4" alignment="0" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Component id="caja_descripcion" alignment="0" pref="204" max="32767" attributes="0"/>
-                          <Component id="caja_contenido" alignment="0" max="32767" attributes="0"/>
-                          <Component id="caja_precio" alignment="0" min="-2" pref="121" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                              <Component id="caja_descripcion" alignment="0" pref="204" max="32767" attributes="0"/>
+                              <Component id="caja_contenido" alignment="0" max="32767" attributes="0"/>
+                          </Group>
+                          <Component id="caja_precio" min="-2" pref="154" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="32767" attributes="0"/>
                   </Group>
@@ -161,7 +163,7 @@
                           <Component id="jLabel4" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="caja_precio" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace max="32767" attributes="0"/>
+                      <EmptySpace pref="55" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -198,7 +200,7 @@
             </Component>
             <Component class="javax.swing.JTextField" name="caja_contenido">
             </Component>
-            <Component class="javax.swing.JTextField" name="caja_precio">
+            <Component class="javax.swing.JFormattedTextField" name="caja_precio">
             </Component>
           </SubComponents>
         </Container>

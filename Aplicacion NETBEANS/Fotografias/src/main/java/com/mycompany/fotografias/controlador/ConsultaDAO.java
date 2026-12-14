@@ -21,7 +21,7 @@ public class ConsultaDAO {
     
     //ALTAS
     public boolean agregarConsultaEvento(Consulta c){
-        String sql = "INSERT INTO consulta (fecha_consulta, id_cliente, servicio_solicitado, "
+        String sql = "INSERT INTO consultas (fecha_consulta, id_cliente, servicio_solicitado, "
                 + "fecha_evento_solicitado, hora_evento_solicitado, locacion, "
                 + "id_fotografo_tentativo, id_paquete_tentativo, estimacion) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
@@ -42,14 +42,14 @@ public class ConsultaDAO {
             return pstmt.executeUpdate()>0;
            
         }catch(SQLException e){
-            System.out.println("Error al agregar la consulta"+e.getMessage());
+            System.out.println("Error al agregar la consultas"+e.getMessage());
             return false;
         }
    
     }
     //BAJAS
     public boolean eliminarConsultaEvento(int idConsulta){
-        String sql="DELETE FROM consulta WHERE id_consulta = ?";
+        String sql="DELETE FROM consultas WHERE id_consulta = ?";
         
         try (Connection conn = ConexionBD.getConexion();
              PreparedStatement pstmt = conn.prepareStatement(sql)){
@@ -58,13 +58,13 @@ public class ConsultaDAO {
             return pstmt.executeUpdate()>0;
             
         }catch(SQLException e){
-            System.out.println("Error al eliminar lan consulta: " + e.getMessage());
+            System.out.println("Error al eliminar lan consultas: " + e.getMessage());
             return false;
         }
     }
     //CAMBIOS
     public boolean modificarConsultaEvento(Consulta c){
-        String sql = "UPDATE consulta SET fecha_consulta = ?, id_cliente = ?, "
+        String sql = "UPDATE consultas SET fecha_consulta = ?, id_cliente = ?, "
                    + "servicio_solicitado = ?, fecha_evento_solicitado = ?, "
                    + "hora_evento_solicitado = ?, locacion = ?, id_fotografo_tentativo = ?, "
                    + "id_paquete_tentativo = ?, estimacion = ? "
@@ -87,7 +87,7 @@ public class ConsultaDAO {
             return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
-            System.out.println("Error al modificar consulta: " + e.getMessage());
+            System.out.println("Error al modificar consultas: " + e.getMessage());
             return false;
         }
     }
@@ -98,7 +98,7 @@ public class ConsultaDAO {
         String sql = "SELECT id_consulta, fecha_consulta, id_cliente, servicio_solicitado, "
                    + "fecha_evento_solicitado, hora_evento_solicitado, locacion, "
                    + "id_fotografo_tentativo, id_paquete_tentativo, estimacion "
-                   + "FROM consulta ORDER BY fecha_consulta DESC";
+                   + "FROM consultas ORDER BY fecha_consulta DESC";
         
         try (Connection conn = ConexionBD.getConexion();
              PreparedStatement pstmt = conn.prepareStatement(sql);
@@ -120,7 +120,7 @@ public class ConsultaDAO {
                 listaConsultasEventos.add(c);
             }
         }catch(SQLException e){
-            System.out.println("Error al mostrar las consulta: " + e.getMessage());
+            System.out.println("Error al mostrar las consultas: " + e.getMessage());
         }
         return listaConsultasEventos;
     }
@@ -128,7 +128,7 @@ public class ConsultaDAO {
         String sql = "SELECT id_consulta, fecha_consulta, id_cliente, servicio_solicitado, "
                 + "fecha_evento_solicitado, hora_evento_solicitado, locacion, "
                 + "id_fotografo_tentativo, id_paquete_tentativo, estimacion "
-                + "FROM consulta WHERE id_consulta = ?";
+                + "FROM consultas WHERE id_consulta = ?";
         
         Consulta c =null;
         
@@ -153,7 +153,7 @@ public class ConsultaDAO {
             }
             
         }catch(SQLException e){
-            System.out.println("Errror al obtener consulta por ID"+e.getMessage());
+            System.out.println("Errror al obtener consultas por ID"+e.getMessage());
         }
         return c;
     }

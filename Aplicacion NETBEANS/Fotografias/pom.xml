@@ -10,6 +10,13 @@
         <maven.compiler.release>24</maven.compiler.release>
         <exec.mainClass>com.mycompany.fotografias.Fotografias</exec.mainClass>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc11</artifactId>
+            <version>23.3.0.23.09</version>
+        </dependency>
+    </dependencies>
     <build>
         <resources>
             <resource>

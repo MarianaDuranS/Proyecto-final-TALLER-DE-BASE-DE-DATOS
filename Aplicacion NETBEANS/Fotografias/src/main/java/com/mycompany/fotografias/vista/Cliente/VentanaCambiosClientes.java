@@ -47,7 +47,6 @@ public class VentanaCambiosClientes extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
-        caja_telefono = new javax.swing.JTextField();
         caja_email = new javax.swing.JTextField();
         caja_direccion = new javax.swing.JTextField();
         combo_tipo_cliente = new javax.swing.JComboBox<>();
@@ -55,6 +54,7 @@ public class VentanaCambiosClientes extends javax.swing.JFrame {
         btn_restablecer = new javax.swing.JButton();
         btn_guardar = new javax.swing.JButton();
         btn_regresar = new javax.swing.JButton();
+        caja_telefono = new javax.swing.JFormattedTextField();
         jPanel4 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tabla_cliente = new javax.swing.JTable();
@@ -137,8 +137,6 @@ public class VentanaCambiosClientes extends javax.swing.JFrame {
 
         jLabel9.setFont(new java.awt.Font("Back To School", 0, 18)); // NOI18N
         jLabel9.setText("Tipo Cliente");
-
-        caja_telefono.setFont(new java.awt.Font("Back To School", 0, 18)); // NOI18N
 
         caja_email.setFont(new java.awt.Font("Back To School", 0, 18)); // NOI18N
 
@@ -231,7 +229,7 @@ public class VentanaCambiosClientes extends javax.swing.JFrame {
                             .addComponent(jLabel4)
                             .addComponent(caja_primer_ap, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel8)
-                            .addComponent(caja_telefono, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(caja_telefono, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -248,7 +246,7 @@ public class VentanaCambiosClientes extends javax.swing.JFrame {
                         .addComponent(btn_guardar)))
                 .addGap(9, 9, 9)
                 .addComponent(btn_regresar)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         jPanel4.setBackground(new java.awt.Color(153, 204, 255));
@@ -398,7 +396,7 @@ public class VentanaCambiosClientes extends javax.swing.JFrame {
     private javax.swing.JTextField caja_nombre;
     private javax.swing.JTextField caja_primer_ap;
     private javax.swing.JTextField caja_segundo_ap;
-    private javax.swing.JTextField caja_telefono;
+    private javax.swing.JFormattedTextField caja_telefono;
     private javax.swing.JComboBox<String> combo_tipo_cliente;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

@@ -50,8 +50,8 @@ public class VentanaConsultasClientes extends javax.swing.JFrame {
         caja_id_cliente = new javax.swing.JTextField();
         combo_tipo_cliente = new javax.swing.JComboBox<>();
         caja_email = new javax.swing.JTextField();
-        caja_telefono = new javax.swing.JTextField();
         caja_direccion = new javax.swing.JTextField();
+        caja_telefono = new javax.swing.JFormattedTextField();
         jPanel4 = new javax.swing.JPanel();
         btn_buscar = new javax.swing.JButton();
         btn_restablecer = new javax.swing.JButton();
@@ -130,12 +130,12 @@ public class VentanaConsultasClientes extends javax.swing.JFrame {
                     .addComponent(rbtn_nombre)
                     .addComponent(rbtn_id_cliente))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(caja_id_cliente, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(caja_nombre, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(caja_primer_ap, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(caja_segundo_ap, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(caja_id_cliente, javax.swing.GroupLayout.DEFAULT_SIZE, 104, Short.MAX_VALUE)
+                    .addComponent(caja_nombre)
+                    .addComponent(caja_primer_ap)
+                    .addComponent(caja_segundo_ap))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -143,16 +143,18 @@ public class VentanaConsultasClientes extends javax.swing.JFrame {
                             .addComponent(rbtn_telefono)
                             .addComponent(rbtn_direccion))
                         .addGap(25, 25, 25)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(caja_direccion, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(caja_telefono, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(caja_email, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(40, 40, 40)
-                        .addComponent(radiobtn_mostrar_todos))
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(caja_direccion, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(radiobtn_mostrar_todos))
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(caja_telefono, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)
+                                .addComponent(caja_email, javax.swing.GroupLayout.Alignment.LEADING))))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addComponent(rbtn_tipo_cliente)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(combo_tipo_cliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(combo_tipo_cliente, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
@@ -386,7 +388,7 @@ public class VentanaConsultasClientes extends javax.swing.JFrame {
     private javax.swing.JTextField caja_nombre;
     private javax.swing.JTextField caja_primer_ap;
     private javax.swing.JTextField caja_segundo_ap;
-    private javax.swing.JTextField caja_telefono;
+    private javax.swing.JFormattedTextField caja_telefono;
     private javax.swing.JComboBox<String> combo_tipo_cliente;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;

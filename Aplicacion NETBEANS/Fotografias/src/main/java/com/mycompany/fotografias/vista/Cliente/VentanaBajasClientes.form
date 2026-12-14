@@ -168,8 +168,8 @@
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="caja_email" min="-2" pref="186" max="-2" attributes="0"/>
-                          <Component id="caja_telefono" alignment="0" min="-2" pref="148" max="-2" attributes="0"/>
                           <Component id="combo_tipo_cliente" min="-2" pref="148" max="-2" attributes="0"/>
+                          <Component id="caja_telefono" min="-2" pref="148" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="161" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
@@ -211,7 +211,7 @@
                                           </Group>
                                           <Group type="103" alignment="0" groupAlignment="3" attributes="0">
                                               <Component id="jLabel7" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="caja_telefono" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="caja_telefono" alignment="3" min="-2" pref="26" max="-2" attributes="0"/>
                                           </Group>
                                       </Group>
                                       <Group type="103" groupAlignment="0" attributes="0">
@@ -378,8 +378,6 @@
             </Component>
             <Component class="javax.swing.JTextField" name="caja_email">
             </Component>
-            <Component class="javax.swing.JTextField" name="caja_telefono">
-            </Component>
             <Component class="javax.swing.JComboBox" name="combo_tipo_cliente">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -397,6 +395,8 @@
               <AuxValues>
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
               </AuxValues>
+            </Component>
+            <Component class="javax.swing.JFormattedTextField" name="caja_telefono">
             </Component>
           </SubComponents>
         </Container>

@@ -96,9 +96,9 @@
                                                   <Component id="jLabel7" alignment="0" min="-2" max="-2" attributes="0"/>
                                               </Group>
                                               <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
-                                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                  <Component id="caja_telefono" max="32767" attributes="0"/>
-                                                  <Component id="caja_email" pref="197" max="32767" attributes="0"/>
+                                              <Group type="103" groupAlignment="0" attributes="0">
+                                                  <Component id="caja_email" min="-2" pref="197" max="-2" attributes="0"/>
+                                                  <Component id="caja_telefono" min="-2" pref="206" max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
                                       </Group>
@@ -137,11 +137,16 @@
                       <Component id="caja_direccion" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="jLabel3" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="jLabel6" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="caja_primer_ap" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="caja_telefono" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="jLabel3" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jLabel6" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="caja_primer_ap" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <Group type="102" attributes="0">
+                          <EmptySpace min="1" pref="1" max="-2" attributes="0"/>
+                          <Component id="caja_telefono" max="32767" attributes="0"/>
+                      </Group>
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
@@ -314,8 +319,6 @@
         </Component>
         <Component class="javax.swing.JTextField" name="caja_direccion">
         </Component>
-        <Component class="javax.swing.JTextField" name="caja_telefono">
-        </Component>
         <Component class="javax.swing.JTextField" name="caja_email">
         </Component>
         <Component class="javax.swing.JComboBox" name="combo_tipo_cliente">
@@ -416,6 +419,8 @@
             </Component>
           </SubComponents>
         </Container>
+        <Component class="javax.swing.JFormattedTextField" name="caja_telefono">
+        </Component>
       </SubComponents>
     </Container>
   </SubComponents>

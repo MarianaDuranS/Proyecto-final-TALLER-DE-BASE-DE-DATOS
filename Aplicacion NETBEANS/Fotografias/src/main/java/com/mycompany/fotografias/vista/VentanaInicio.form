@@ -139,21 +139,33 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Agregar Consulta Evento"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="itemAltasConsultasEventosActionPerformed"/>
+              </Events>
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="itemBajasConsultasEventos">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Eliminar Consulta Evento"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="itemBajasConsultasEventosActionPerformed"/>
+              </Events>
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="itemCambiosConsultasEventos">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Modificar Consulta Evento"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="itemCambiosConsultasEventosActionPerformed"/>
+              </Events>
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="itemBusquedasConsultasEventos">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Buscar Consulta Evento"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="itemBusquedasConsultasEventosActionPerformed"/>
+              </Events>
             </MenuItem>
           </SubComponents>
         </Menu>

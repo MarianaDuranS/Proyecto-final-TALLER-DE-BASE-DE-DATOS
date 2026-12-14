@@ -214,15 +214,35 @@ public class VentanaInicio extends javax.swing.JFrame {
         jMenuConsultasEventos.setText("Consultas Eventos");
 
         itemAltasConsultasEventos.setText("Agregar Consulta Evento");
+        itemAltasConsultasEventos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemAltasConsultasEventosActionPerformed(evt);
+            }
+        });
         jMenuConsultasEventos.add(itemAltasConsultasEventos);
 
         itemBajasConsultasEventos.setText("Eliminar Consulta Evento");
+        itemBajasConsultasEventos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemBajasConsultasEventosActionPerformed(evt);
+            }
+        });
         jMenuConsultasEventos.add(itemBajasConsultasEventos);
 
         itemCambiosConsultasEventos.setText("Modificar Consulta Evento");
+        itemCambiosConsultasEventos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemCambiosConsultasEventosActionPerformed(evt);
+            }
+        });
         jMenuConsultasEventos.add(itemCambiosConsultasEventos);
 
         itemBusquedasConsultasEventos.setText("Buscar Consulta Evento");
+        itemBusquedasConsultasEventos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itemBusquedasConsultasEventosActionPerformed(evt);
+            }
+        });
         jMenuConsultasEventos.add(itemBusquedasConsultasEventos);
 
         jMenuBar1.add(jMenuConsultasEventos);
@@ -335,6 +355,34 @@ public class VentanaInicio extends javax.swing.JFrame {
         ventanaConsultaPaquete.setLocationRelativeTo(null);
         this.dispose();
     }//GEN-LAST:event_itemConsultasPaquetesActionPerformed
+
+    private void itemAltasConsultasEventosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemAltasConsultasEventosActionPerformed
+        com.mycompany.fotografias.vista.Consulta.VentanaAltasConsultas ventanaAltaConsulta = new com.mycompany.fotografias.vista.Consulta.VentanaAltasConsultas();
+        ventanaAltaConsulta.setVisible(true);
+        ventanaAltaConsulta.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemAltasConsultasEventosActionPerformed
+
+    private void itemBajasConsultasEventosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemBajasConsultasEventosActionPerformed
+        com.mycompany.fotografias.vista.Consulta.VentanaBajasConsultas ventanaBajaConsulta = new com.mycompany.fotografias.vista.Consulta.VentanaBajasConsultas();
+        ventanaBajaConsulta.setVisible(true);
+        ventanaBajaConsulta.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemBajasConsultasEventosActionPerformed
+
+    private void itemCambiosConsultasEventosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemCambiosConsultasEventosActionPerformed
+        com.mycompany.fotografias.vista.Consulta.VentanaCambiosConsultas ventanaCambioConsulta = new com.mycompany.fotografias.vista.Consulta.VentanaCambiosConsultas();
+        ventanaCambioConsulta.setVisible(true);
+        ventanaCambioConsulta.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemCambiosConsultasEventosActionPerformed
+
+    private void itemBusquedasConsultasEventosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemBusquedasConsultasEventosActionPerformed
+        com.mycompany.fotografias.vista.Consulta.VentanaBusquedaConsultasEventos ventanaBusquedaConsulta = new com.mycompany.fotografias.vista.Consulta.VentanaBusquedaConsultasEventos();
+        ventanaBusquedaConsulta.setVisible(true);
+        ventanaBusquedaConsulta.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_itemBusquedasConsultasEventosActionPerformed
 
     /**
      * @param args the command line arguments

@@ -42,11 +42,11 @@ public class VentanaConsultasFotografos extends javax.swing.JFrame {
         rbtn_tipo_fotografo = new javax.swing.JRadioButton();
         combo_tipo_fotografo = new javax.swing.JComboBox<>();
         caja_segundo_ap = new javax.swing.JTextField();
-        caja_telefono = new javax.swing.JTextField();
         caja_primer_ap = new javax.swing.JTextField();
         caja_nombre = new javax.swing.JTextField();
         caja_fotografo = new javax.swing.JTextField();
         caja_direccion = new javax.swing.JTextField();
+        caja_telefono = new javax.swing.JFormattedTextField();
         jPanel4 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tabla_fotografo = new javax.swing.JTable();
@@ -130,11 +130,13 @@ public class VentanaConsultasFotografos extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(caja_direccion)
-                            .addComponent(caja_telefono)
                             .addComponent(caja_segundo_ap)
                             .addComponent(caja_primer_ap)
                             .addComponent(caja_nombre)
-                            .addComponent(caja_fotografo))))
+                            .addComponent(caja_fotografo)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(caja_telefono, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE)))))
                 .addContainerGap(111, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -157,7 +159,7 @@ public class VentanaConsultasFotografos extends javax.swing.JFrame {
                     .addComponent(rbtn_segundo_ap)
                     .addComponent(caja_segundo_ap, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(rbtn_telefono)
                     .addComponent(caja_telefono, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -260,9 +262,9 @@ public class VentanaConsultasFotografos extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
+                        .addGap(18, 18, 18)
                         .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(30, 30, 30)
+                        .addGap(18, 18, 18)
                         .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
@@ -351,7 +353,7 @@ public class VentanaConsultasFotografos extends javax.swing.JFrame {
     private javax.swing.JTextField caja_nombre;
     private javax.swing.JTextField caja_primer_ap;
     private javax.swing.JTextField caja_segundo_ap;
-    private javax.swing.JTextField caja_telefono;
+    private javax.swing.JFormattedTextField caja_telefono;
     private javax.swing.JComboBox<String> combo_tipo_fotografo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;

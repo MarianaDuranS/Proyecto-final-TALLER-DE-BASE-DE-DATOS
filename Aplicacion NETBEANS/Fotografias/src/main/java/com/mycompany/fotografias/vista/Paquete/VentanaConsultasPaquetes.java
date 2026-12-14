@@ -40,8 +40,8 @@ public class VentanaConsultasPaquetes extends javax.swing.JFrame {
         caja_num_paquete = new javax.swing.JTextField();
         caja_descripcion = new javax.swing.JTextField();
         caja_contenido = new javax.swing.JTextField();
-        caja_precio = new javax.swing.JTextField();
         rbtn_mostrar_todos = new javax.swing.JRadioButton();
+        caja_precio = new javax.swing.JFormattedTextField();
         jPanel4 = new javax.swing.JPanel();
         btn_buscar = new javax.swing.JButton();
         btn_restablecer = new javax.swing.JButton();
@@ -106,14 +106,18 @@ public class VentanaConsultasPaquetes extends javax.swing.JFrame {
                     .addComponent(rbtn_contenido)
                     .addComponent(rbtn_precio))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(caja_num_paquete, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)
-                    .addComponent(caja_descripcion)
-                    .addComponent(caja_contenido)
-                    .addComponent(caja_precio))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
-                .addComponent(rbtn_mostrar_todos)
-                .addGap(31, 31, 31))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(caja_num_paquete, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)
+                            .addComponent(caja_descripcion)
+                            .addComponent(caja_contenido))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
+                        .addComponent(rbtn_mostrar_todos)
+                        .addGap(31, 31, 31))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(caja_precio, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -315,7 +319,7 @@ public class VentanaConsultasPaquetes extends javax.swing.JFrame {
     private javax.swing.JTextField caja_contenido;
     private javax.swing.JTextField caja_descripcion;
     private javax.swing.JTextField caja_num_paquete;
-    private javax.swing.JTextField caja_precio;
+    private javax.swing.JFormattedTextField caja_precio;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;

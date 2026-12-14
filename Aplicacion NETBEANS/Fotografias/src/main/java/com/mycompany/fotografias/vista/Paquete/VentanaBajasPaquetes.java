@@ -40,7 +40,7 @@ public class VentanaBajasPaquetes extends javax.swing.JFrame {
         caja_num_paquete = new javax.swing.JTextField();
         caja_descripcion = new javax.swing.JTextField();
         caja_contenido = new javax.swing.JTextField();
-        caja_precio = new javax.swing.JTextField();
+        caja_precio = new javax.swing.JFormattedTextField();
         jPanel4 = new javax.swing.JPanel();
         btn_buscar = new javax.swing.JButton();
         btn_restablecer = new javax.swing.JButton();
@@ -107,8 +107,8 @@ public class VentanaBajasPaquetes extends javax.swing.JFrame {
                     .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addComponent(caja_contenido, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
                         .addComponent(caja_descripcion, javax.swing.GroupLayout.Alignment.LEADING))
-                    .addComponent(caja_precio, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(caja_num_paquete, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(caja_num_paquete, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(caja_precio, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(176, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -130,7 +130,7 @@ public class VentanaBajasPaquetes extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
                     .addComponent(caja_precio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(79, Short.MAX_VALUE))
         );
 
         jPanel4.setBackground(new java.awt.Color(153, 204, 255));
@@ -308,7 +308,7 @@ public class VentanaBajasPaquetes extends javax.swing.JFrame {
     private javax.swing.JTextField caja_contenido;
     private javax.swing.JTextField caja_descripcion;
     private javax.swing.JTextField caja_num_paquete;
-    private javax.swing.JTextField caja_precio;
+    private javax.swing.JFormattedTextField caja_precio;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

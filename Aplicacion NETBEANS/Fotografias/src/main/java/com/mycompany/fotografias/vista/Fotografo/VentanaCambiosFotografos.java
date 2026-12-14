@@ -45,8 +45,8 @@ public class VentanaCambiosFotografos extends javax.swing.JFrame {
         caja_primer_ap = new javax.swing.JTextField();
         caja_nombre = new javax.swing.JTextField();
         caja_id_fotografo = new javax.swing.JTextField();
-        caja_telefono = new javax.swing.JTextField();
         caja_direccion = new javax.swing.JTextField();
+        caja_telefono = new javax.swing.JFormattedTextField();
         jPanel4 = new javax.swing.JPanel();
         btn_buscar = new javax.swing.JButton();
         btn_guardar = new javax.swing.JButton();
@@ -137,8 +137,10 @@ public class VentanaCambiosFotografos extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(caja_segundo_ap)
-                            .addComponent(caja_telefono)
-                            .addComponent(caja_direccion))))
+                            .addComponent(caja_direccion)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(caja_telefono, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE)))))
                 .addContainerGap(64, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -364,7 +366,7 @@ public class VentanaCambiosFotografos extends javax.swing.JFrame {
     private javax.swing.JTextField caja_nombre;
     private javax.swing.JTextField caja_primer_ap;
     private javax.swing.JTextField caja_segundo_ap;
-    private javax.swing.JTextField caja_telefono;
+    private javax.swing.JFormattedTextField caja_telefono;
     private javax.swing.JComboBox<String> combo_tipo_fotografo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

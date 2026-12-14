@@ -21,7 +21,7 @@ public class PaqueteDAO {
     
     //ALTAS
     public boolean agregarPaquete(Paquete p){
-        String sql ="INSERT INTO paquete(descripcion,contenido,precio)"
+        String sql ="INSERT INTO paquetes(descripcion,contenido,precio)"
                 +"VALUES(?,?,?)";
         
         try (Connection conn = ConexionBD.getConexion();
@@ -34,13 +34,13 @@ public class PaqueteDAO {
         return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
-            System.out.println("Error al agregar paquete: " + e.getMessage());
+            System.out.println("Error al agregar paquetes: " + e.getMessage());
             return false;
         }
     }
     //BAJAS
     public boolean eliminarPaquete(int numPaquete){
-        String sql = "DELETE FROM paquete WHERE num_paquete=?";
+        String sql = "DELETE FROM paquetes WHERE num_paquete=?";
         
         try (Connection conn = ConexionBD.getConexion();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -49,13 +49,13 @@ public class PaqueteDAO {
             return pstmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
-            System.out.println("Error al eliminar paquete: " + e.getMessage());
+            System.out.println("Error al eliminar paquetes: " + e.getMessage());
             return false;
         }
     }
     //CAMBIOS
     public boolean modificarPaquete(Paquete p){
-        String sql = "UPDATE paquete SET descripcion =?, contenido=?, precio =?"
+        String sql = "UPDATE paquetes SET descripcion =?, contenido=?, precio =?"
                 +" WHERE num_paquete=?";
         
         try (Connection conn = ConexionBD.getConexion();
@@ -69,7 +69,7 @@ public class PaqueteDAO {
             return pstmt.executeUpdate() > 0;
             
         }catch(SQLException e){
-            System.out.println("Error al modificar paquete"+e.getMessage());
+            System.out.println("Error al modificar paquetes"+e.getMessage());
             return false;
             
         } 
@@ -78,7 +78,7 @@ public class PaqueteDAO {
     public List<Paquete> obtenerTodosLosPaquetes(){
         List<Paquete> listaPaquetes = new ArrayList<>();
         String sql = "SELECT num_paquete, descripcion, contenido, precio "
-                   + "FROM paquete ORDER BY num_paquete ASC";
+                   + "FROM paquetes ORDER BY num_paquete ASC";
         try (Connection conn = ConexionBD.getConexion();
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
@@ -101,7 +101,7 @@ public class PaqueteDAO {
     
     public Paquete obtenerPaquetePorId(int numPaquete){
         String sql = "SELECT num_paquete, descripcion, contenido, precio "
-                   + "FROM paquete WHERE num_paquete = ?";
+                   + "FROM paquetes WHERE num_paquete = ?";
         Paquete p = null;
         try (Connection conn = ConexionBD.getConexion();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {

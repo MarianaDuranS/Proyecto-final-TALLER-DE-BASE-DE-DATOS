@@ -157,8 +157,11 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="caja_segundo_ap" max="32767" attributes="0"/>
-                                  <Component id="caja_telefono" max="32767" attributes="0"/>
                                   <Component id="caja_direccion" max="32767" attributes="0"/>
+                                  <Group type="102" alignment="0" attributes="0">
+                                      <Component id="caja_telefono" min="-2" pref="194" max="-2" attributes="0"/>
+                                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                                  </Group>
                               </Group>
                           </Group>
                       </Group>
@@ -289,9 +292,9 @@
             </Component>
             <Component class="javax.swing.JTextField" name="caja_id_fotografo">
             </Component>
-            <Component class="javax.swing.JTextField" name="caja_telefono">
-            </Component>
             <Component class="javax.swing.JTextField" name="caja_direccion">
+            </Component>
+            <Component class="javax.swing.JFormattedTextField" name="caja_telefono">
             </Component>
           </SubComponents>
         </Container>

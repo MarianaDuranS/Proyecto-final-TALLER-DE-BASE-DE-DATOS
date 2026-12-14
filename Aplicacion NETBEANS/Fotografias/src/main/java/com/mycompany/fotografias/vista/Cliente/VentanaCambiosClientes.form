@@ -183,7 +183,7 @@
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                   <Component id="caja_direccion" alignment="0" pref="192" max="32767" attributes="0"/>
                                   <Component id="caja_email" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="caja_telefono" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="caja_telefono" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                       </Group>
@@ -222,7 +222,7 @@
                                   <Component id="jLabel4" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="caja_primer_ap" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="jLabel8" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="caja_telefono" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="caja_telefono" pref="32" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
@@ -246,7 +246,7 @@
                       </Group>
                       <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
                       <Component id="btn_regresar" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="32767" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -347,13 +347,6 @@
                 <Property name="text" type="java.lang.String" value="Tipo Cliente"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JTextField" name="caja_telefono">
-              <Properties>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Back To School" size="18" style="0"/>
-                </Property>
-              </Properties>
-            </Component>
             <Component class="javax.swing.JTextField" name="caja_email">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -432,6 +425,8 @@
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_regresarActionPerformed"/>
               </Events>
+            </Component>
+            <Component class="javax.swing.JFormattedTextField" name="caja_telefono">
             </Component>
           </SubComponents>
         </Container>

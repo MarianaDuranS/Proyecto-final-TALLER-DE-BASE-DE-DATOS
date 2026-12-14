@@ -47,9 +47,9 @@
               <Group type="102" attributes="0">
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
-                          <EmptySpace max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                           <Component id="jPanel3" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+                          <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Component id="jPanel5" max="32767" attributes="0"/>
                       </Group>
                       <Component id="jPanel4" alignment="0" max="32767" attributes="0"/>
@@ -148,11 +148,14 @@
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="caja_direccion" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="caja_telefono" alignment="0" max="32767" attributes="0"/>
                                   <Component id="caja_segundo_ap" alignment="0" max="32767" attributes="0"/>
                                   <Component id="caja_primer_ap" alignment="0" max="32767" attributes="0"/>
                                   <Component id="caja_nombre" max="32767" attributes="0"/>
                                   <Component id="caja_fotografo" alignment="0" max="32767" attributes="0"/>
+                                  <Group type="102" alignment="0" attributes="0">
+                                      <Component id="caja_telefono" min="-2" pref="121" max="-2" attributes="0"/>
+                                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                                  </Group>
                               </Group>
                           </Group>
                       </Group>
@@ -184,9 +187,9 @@
                           <Component id="caja_segundo_ap" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="rbtn_telefono" min="-2" max="-2" attributes="0"/>
-                          <Component id="caja_telefono" min="-2" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="rbtn_telefono" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="caja_telefono" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
@@ -280,8 +283,6 @@
             </Component>
             <Component class="javax.swing.JTextField" name="caja_segundo_ap">
             </Component>
-            <Component class="javax.swing.JTextField" name="caja_telefono">
-            </Component>
             <Component class="javax.swing.JTextField" name="caja_primer_ap">
             </Component>
             <Component class="javax.swing.JTextField" name="caja_nombre">
@@ -289,6 +290,8 @@
             <Component class="javax.swing.JTextField" name="caja_fotografo">
             </Component>
             <Component class="javax.swing.JTextField" name="caja_direccion">
+            </Component>
+            <Component class="javax.swing.JFormattedTextField" name="caja_telefono">
             </Component>
           </SubComponents>
         </Container>

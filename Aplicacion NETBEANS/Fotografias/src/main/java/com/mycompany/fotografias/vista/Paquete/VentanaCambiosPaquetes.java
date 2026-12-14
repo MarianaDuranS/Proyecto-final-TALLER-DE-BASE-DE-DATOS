@@ -40,7 +40,7 @@ public class VentanaCambiosPaquetes extends javax.swing.JFrame {
         caja_num_paquete = new javax.swing.JTextField();
         caja_descripcion = new javax.swing.JTextField();
         caja_contenido = new javax.swing.JTextField();
-        caja_precio = new javax.swing.JTextField();
+        caja_precio = new javax.swing.JFormattedTextField();
         jPanel4 = new javax.swing.JPanel();
         btn_buscar = new javax.swing.JButton();
         btn_restablecer = new javax.swing.JButton();
@@ -108,7 +108,7 @@ public class VentanaCambiosPaquetes extends javax.swing.JFrame {
                         .addComponent(caja_num_paquete)
                         .addComponent(caja_descripcion)
                         .addComponent(caja_contenido, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE))
-                    .addComponent(caja_precio, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(caja_precio, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(192, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -132,7 +132,7 @@ public class VentanaCambiosPaquetes extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
                     .addComponent(caja_precio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(65, Short.MAX_VALUE))
         );
 
         jPanel4.setBackground(new java.awt.Color(153, 204, 255));
@@ -318,7 +318,7 @@ public class VentanaCambiosPaquetes extends javax.swing.JFrame {
     private javax.swing.JTextField caja_contenido;
     private javax.swing.JTextField caja_descripcion;
     private javax.swing.JTextField caja_num_paquete;
-    private javax.swing.JTextField caja_precio;
+    private javax.swing.JFormattedTextField caja_precio;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
