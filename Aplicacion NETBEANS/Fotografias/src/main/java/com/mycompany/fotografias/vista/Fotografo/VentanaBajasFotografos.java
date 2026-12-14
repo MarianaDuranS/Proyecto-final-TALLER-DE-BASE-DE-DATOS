@@ -82,6 +82,8 @@ public class VentanaBajasFotografos extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
+        jPanel3.setBackground(new java.awt.Color(153, 204, 255));
+
         jLabel2.setFont(new java.awt.Font("Back To School", 0, 18)); // NOI18N
         jLabel2.setText("ID Fotografo");
 

@@ -103,7 +103,7 @@ public class VentanaCambiosFotografos extends javax.swing.JFrame {
         jLabel7.setText("Direccion");
 
         jLabel8.setFont(new java.awt.Font("Back To School", 0, 18)); // NOI18N
-        jLabel8.setText("Tipo Fotografo");
+        jLabel8.setText("Tipo de Fotografo");
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
