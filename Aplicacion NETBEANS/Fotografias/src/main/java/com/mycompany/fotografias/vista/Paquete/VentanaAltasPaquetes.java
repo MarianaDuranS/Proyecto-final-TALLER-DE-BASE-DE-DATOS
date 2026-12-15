@@ -4,6 +4,11 @@
  */
 package com.mycompany.fotografias.vista.Paquete;
 
+import com.mycompany.fotografias.controlador.PaqueteDAO;
+import com.mycompany.fotografias.modelo.Paquete;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author maria
@@ -18,6 +23,9 @@ public class VentanaAltasPaquetes extends javax.swing.JFrame {
     public VentanaAltasPaquetes() {
         initComponents();
         configurarTabulacion();
+        cargarTablaPaquetes();
+        btn_guardar.addActionListener(e -> guardarPaquete());
+        btn_restablecer.addActionListener(e -> limpiarCampos());
     }
 
     /**
@@ -298,6 +306,69 @@ public class VentanaAltasPaquetes extends javax.swing.JFrame {
         tabla_paquetes.setNextFocusableComponent(caja_descripcion);
 
         javax.swing.SwingUtilities.invokeLater(() -> caja_descripcion.requestFocus());
+    }
+    
+    private void cargarTablaPaquetes() {
+        DefaultTableModel modelo = new DefaultTableModel(
+                new String[]{"Numero", "Descripcion", "Contenido", "Precio"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        List<Paquete> paquetes = new PaqueteDAO().obtenerTodosLosPaquetes();
+        for (Paquete p : paquetes) {
+            modelo.addRow(new Object[]{
+                p.getNumPaquete(), p.getDescripcion(),
+                p.getContenido(), p.getPrecio()
+            });
+        }
+        tabla_paquetes.setModel(modelo);
+    }
+
+    private void guardarPaquete() {
+        String descripcion = caja_descripcion.getText().trim();
+        String contenido = caja_contenido.getText().trim();
+        String precioTexto = caja_precio.getText().trim().replace(",", ".");
+
+        if (descripcion.isEmpty() || contenido.isEmpty() || precioTexto.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Completa los campos obligatorios.");
+            return;
+        }
+
+        double precio;
+        try {
+            precio = Double.parseDouble(precioTexto);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "El precio debe ser un numero.");
+            return;
+        }
+
+        if (precio <= 0) {
+            JOptionPane.showMessageDialog(this, "El precio debe ser mayor que cero.");
+            return;
+        }
+
+        Paquete paquete = new Paquete();
+        paquete.setDescripcion(descripcion);
+        paquete.setContenido(contenido);
+        paquete.setPrecio(precio);
+
+        if (new PaqueteDAO().agregarPaquete(paquete)) {
+            JOptionPane.showMessageDialog(this, "Paquete guardado correctamente.");
+            limpiarCampos();
+            cargarTablaPaquetes();
+        } else {
+            JOptionPane.showMessageDialog(this, "No se pudo guardar el paquete.");
+        }
+    }
+
+    private void limpiarCampos() {
+        caja_descripcion.setText("");
+        caja_contenido.setText("");
+        caja_precio.setText("");
+        caja_descripcion.requestFocus();
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_guardar;

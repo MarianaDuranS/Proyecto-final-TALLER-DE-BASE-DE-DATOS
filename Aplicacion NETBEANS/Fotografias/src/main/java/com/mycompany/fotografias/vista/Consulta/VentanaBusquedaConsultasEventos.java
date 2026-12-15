@@ -1,4 +1,14 @@
 package com.mycompany.fotografias.vista.Consulta;
+import com.mycompany.fotografias.controlador.ConsultaDAO;
+import com.mycompany.fotografias.modelo.Consulta;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import javax.swing.JFormattedTextField;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 public class VentanaBusquedaConsultasEventos extends javax.swing.JFrame {
     
@@ -9,6 +19,12 @@ public class VentanaBusquedaConsultasEventos extends javax.swing.JFrame {
         configurarCamposFormato();
         cargarCatalogos();
         configurarTabulacion();
+        configurarRadios();
+        cargarTablaConsultas(
+                new ConsultaDAO().obtenerTodasLasConsultasEventos());
+
+        btn_buscar.addActionListener(e -> buscarConsultas());
+        btn_restablecer.addActionListener(e -> limpiarCampos());
     }
 
     @SuppressWarnings("unchecked")
@@ -157,14 +173,17 @@ public class VentanaBusquedaConsultasEventos extends javax.swing.JFrame {
     }
 
     private void configurarCamposFormato() {
-        try {
-            caja_fecha_consulta.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(new java.text.SimpleDateFormat("dd/MM/yyyy"))));
-            caja_fecha_evento.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(new java.text.SimpleDateFormat("dd/MM/yyyy"))));
-        } catch (Exception ex) {
-        }
+        caja_fecha_consulta.setFormatterFactory(null);
+        caja_fecha_evento.setFormatterFactory(null);
+        caja_estimacion.setFormatterFactory(null);
+
+        caja_fecha_consulta.setFocusLostBehavior(JFormattedTextField.PERSIST);
+        caja_fecha_evento.setFocusLostBehavior(JFormattedTextField.PERSIST);
+        caja_estimacion.setFocusLostBehavior(JFormattedTextField.PERSIST);
+
         jSpinner1.setModel(new javax.swing.SpinnerNumberModel(12, 1, 12, 1));
         jSpinner2.setModel(new javax.swing.SpinnerNumberModel(0, 0, 59, 1));
-        jSpinner3.setModel(new javax.swing.SpinnerListModel(new String[] {"AM", "PM"}));
+        jSpinner3.setModel(new javax.swing.SpinnerListModel(new String[]{"AM", "PM"}));
     }
 
     private void cargarCatalogos() {
@@ -172,6 +191,326 @@ public class VentanaBusquedaConsultasEventos extends javax.swing.JFrame {
         CatalogoConsultas.cargarServicios(combo_servicio);
         CatalogoConsultas.cargarFotografos(combo_fotografo);
         CatalogoConsultas.cargarPaquetes(combo_paquete);
+    }
+    
+    private void configurarRadios() {
+        buttonGroup1.add(rbtn_id_consulta);
+        buttonGroup1.add(rbtn_fecha_consulta);
+        buttonGroup1.add(rbtn_id_cliente);
+        buttonGroup1.add(rbtn_servicio);
+        buttonGroup1.add(rbtn_fecha_evento);
+        buttonGroup1.add(rbtn_hora_evento);
+        buttonGroup1.add(rbtn_locacion);
+        buttonGroup1.add(rbtn_id_fotografo);
+        buttonGroup1.add(rbtn_id_paquete);
+        buttonGroup1.add(rbtn_estimacion);
+        buttonGroup1.add(radiobtn_mostrar_todos);
+
+        rbtn_id_consulta.addActionListener(e -> actualizarCampos());
+        rbtn_fecha_consulta.addActionListener(e -> actualizarCampos());
+        rbtn_id_cliente.addActionListener(e -> actualizarCampos());
+        rbtn_servicio.addActionListener(e -> actualizarCampos());
+        rbtn_fecha_evento.addActionListener(e -> actualizarCampos());
+        rbtn_hora_evento.addActionListener(e -> actualizarCampos());
+        rbtn_locacion.addActionListener(e -> actualizarCampos());
+        rbtn_id_fotografo.addActionListener(e -> actualizarCampos());
+        rbtn_id_paquete.addActionListener(e -> actualizarCampos());
+        rbtn_estimacion.addActionListener(e -> actualizarCampos());
+        radiobtn_mostrar_todos.addActionListener(e -> actualizarCampos());
+
+        radiobtn_mostrar_todos.setSelected(true);
+        actualizarCampos();
+    }
+
+    private void actualizarCampos() {
+        caja_id_consulta.setEditable(rbtn_id_consulta.isSelected());
+        caja_fecha_consulta.setEditable(rbtn_fecha_consulta.isSelected());
+        combo_cliente.setEnabled(rbtn_id_cliente.isSelected());
+        combo_servicio.setEnabled(rbtn_servicio.isSelected());
+        caja_fecha_evento.setEditable(rbtn_fecha_evento.isSelected());
+
+        jSpinner1.setEnabled(rbtn_hora_evento.isSelected());
+        jSpinner2.setEnabled(rbtn_hora_evento.isSelected());
+        jSpinner3.setEnabled(rbtn_hora_evento.isSelected());
+
+        caja_locacion.setEditable(rbtn_locacion.isSelected());
+        combo_fotografo.setEnabled(rbtn_id_fotografo.isSelected());
+        combo_paquete.setEnabled(rbtn_id_paquete.isSelected());
+        caja_estimacion.setEditable(rbtn_estimacion.isSelected());
+    }
+
+    private java.sql.Date convertirFecha(String texto) {
+        try {
+            SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+            formato.setLenient(false);
+            return new java.sql.Date(formato.parse(texto).getTime());
+        } catch (ParseException e) {
+            return null;
+        }
+    }
+
+    private java.sql.Time obtenerHora() {
+        int hora = (Integer) jSpinner1.getValue();
+        int minuto = (Integer) jSpinner2.getValue();
+        String amPm = String.valueOf(jSpinner3.getValue());
+
+        if ("PM".equals(amPm) && hora < 12) {
+            hora += 12;
+        } else if ("AM".equals(amPm) && hora == 12) {
+            hora = 0;
+        }
+
+        return java.sql.Time.valueOf(
+                String.format("%02d:%02d:00", hora, minuto));
+    }
+
+    private void buscarConsultas() {
+        List<Consulta> todas = new ConsultaDAO()
+                .obtenerTodasLasConsultasEventos();
+        List<Consulta> resultados = new ArrayList<>();
+
+        if (radiobtn_mostrar_todos.isSelected()) {
+            cargarTablaConsultas(todas);
+            return;
+        }
+
+        if (rbtn_id_consulta.isSelected()) {
+            int idConsulta;
+
+            try {
+                idConsulta = Integer.parseInt(
+                        caja_id_consulta.getText().trim());
+
+                if (idConsulta <= 0) {
+                    throw new NumberFormatException();
+                }
+
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this,
+                        "Escribe un ID de consulta válido.");
+                caja_id_consulta.requestFocus();
+                return;
+            }
+
+            for (Consulta c : todas) {
+                if (c.getIdConsulta() == idConsulta) {
+                    resultados.add(c);
+                }
+            }
+
+        } else if (rbtn_fecha_consulta.isSelected()) {
+            java.sql.Date fecha = convertirFecha(
+                    caja_fecha_consulta.getText().trim());
+
+            if (fecha == null) {
+                JOptionPane.showMessageDialog(this,
+                        "Escribe la fecha de consulta con formato dd/mm/aaaa.");
+                caja_fecha_consulta.requestFocus();
+                return;
+            }
+
+            for (Consulta c : todas) {
+                if (fecha.equals(c.getFechaConsulta())) {
+                    resultados.add(c);
+                }
+            }
+
+        } else if (rbtn_id_cliente.isSelected()) {
+            int idCliente = CatalogoConsultas.idSeleccionado(combo_cliente);
+
+            if (idCliente <= 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Selecciona un cliente.");
+                return;
+            }
+
+            for (Consulta c : todas) {
+                if (c.getIdCliente() == idCliente) {
+                    resultados.add(c);
+                }
+            }
+
+        } else if (rbtn_servicio.isSelected()) {
+            if (combo_servicio.getSelectedIndex() < 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Selecciona un servicio.");
+                return;
+            }
+
+            String servicio = String.valueOf(
+                    combo_servicio.getSelectedItem());
+
+            for (Consulta c : todas) {
+                if (servicio.equals(c.getServicioSolicitado())) {
+                    resultados.add(c);
+                }
+            }
+
+        } else if (rbtn_fecha_evento.isSelected()) {
+            java.sql.Date fecha = convertirFecha(
+                    caja_fecha_evento.getText().trim());
+
+            if (fecha == null) {
+                JOptionPane.showMessageDialog(this,
+                        "Escribe la fecha del evento con formato dd/mm/aaaa.");
+                caja_fecha_evento.requestFocus();
+                return;
+            }
+
+            for (Consulta c : todas) {
+                if (fecha.equals(c.getFechaEventoSolicitado())) {
+                    resultados.add(c);
+                }
+            }
+
+        } else if (rbtn_hora_evento.isSelected()) {
+            java.sql.Time hora = obtenerHora();
+
+            for (Consulta c : todas) {
+                if (hora.equals(c.getHoraEventoSolicitado())) {
+                    resultados.add(c);
+                }
+            }
+
+        } else if (rbtn_locacion.isSelected()) {
+            String locacion = caja_locacion.getText().trim().toLowerCase();
+
+            if (locacion.isEmpty()) {
+                JOptionPane.showMessageDialog(this,
+                        "Escribe una locacion.");
+                caja_locacion.requestFocus();
+                return;
+            }
+
+            for (Consulta c : todas) {
+                if (c.getLocacion() != null
+                        && c.getLocacion().toLowerCase().contains(locacion)) {
+                    resultados.add(c);
+                }
+            }
+
+        } else if (rbtn_id_fotografo.isSelected()) {
+            int idFotografo = CatalogoConsultas.idSeleccionado(combo_fotografo);
+
+            if (idFotografo <= 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Selecciona un fotografo.");
+                return;
+            }
+
+            for (Consulta c : todas) {
+                if (c.getIdFotografoTentativo() == idFotografo) {
+                    resultados.add(c);
+                }
+            }
+
+        } else if (rbtn_id_paquete.isSelected()) {
+            int idPaquete = CatalogoConsultas.idSeleccionado(combo_paquete);
+
+            if (idPaquete <= 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Selecciona un paquete.");
+                return;
+            }
+
+            for (Consulta c : todas) {
+                if (c.getIdPaqueteTentativo() == idPaquete) {
+                    resultados.add(c);
+                }
+            }
+
+        } else if (rbtn_estimacion.isSelected()) {
+            double estimacion;
+
+            try {
+                estimacion = Double.parseDouble(
+                        caja_estimacion.getText().trim().replace(",", "."));
+
+                if (estimacion <= 0) {
+                    throw new NumberFormatException();
+                }
+
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this,
+                        "La estimacion debe ser un numero mayor que cero.");
+                caja_estimacion.requestFocus();
+                return;
+            }
+
+            for (Consulta c : todas) {
+                if (Math.abs(c.getEstimacion() - estimacion) < 0.01) {
+                    resultados.add(c);
+                }
+            }
+        }
+
+        cargarTablaConsultas(resultados);
+
+        if (resultados.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "No se encontraron consultas con ese criterio.");
+        }
+    }
+
+    private void limpiarCampos() {
+        caja_id_consulta.setText("");
+        caja_fecha_consulta.setText("");
+        caja_fecha_evento.setText("");
+        caja_locacion.setText("");
+        caja_estimacion.setText("");
+
+        if (combo_cliente.getItemCount() > 0) {
+            combo_cliente.setSelectedIndex(0);
+        }
+        if (combo_servicio.getItemCount() > 0) {
+            combo_servicio.setSelectedIndex(0);
+        }
+        if (combo_fotografo.getItemCount() > 0) {
+            combo_fotografo.setSelectedIndex(0);
+        }
+        if (combo_paquete.getItemCount() > 0) {
+            combo_paquete.setSelectedIndex(0);
+        }
+
+        jSpinner1.setValue(12);
+        jSpinner2.setValue(0);
+        jSpinner3.setValue("AM");
+
+        radiobtn_mostrar_todos.setSelected(true);
+        actualizarCampos();
+        cargarTablaConsultas(
+                new ConsultaDAO().obtenerTodasLasConsultasEventos());
+    }
+
+    private void cargarTablaConsultas(List<Consulta> consultas) {
+        DefaultTableModel modelo = new DefaultTableModel(
+                new String[]{"ID Consulta", "Fecha Consulta", "ID Cliente",
+                    "Servicio", "Fecha Evento", "Hora Evento", "Locacion",
+                    "ID Fotografo", "ID Paquete", "Estimacion"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+
+        for (Consulta c : consultas) {
+            modelo.addRow(new Object[]{
+                c.getIdConsulta(),
+                formato.format(c.getFechaConsulta()),
+                c.getIdCliente(),
+                c.getServicioSolicitado(),
+                formato.format(c.getFechaEventoSolicitado()),
+                c.getHoraEventoSolicitado(),
+                c.getLocacion(),
+                c.getIdFotografoTentativo(),
+                c.getIdPaqueteTentativo(),
+                String.format(Locale.US, "%.2f", c.getEstimacion())
+            });
+        }
+
+        tabla_consultas.setModel(modelo);
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_buscar;

@@ -3,7 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.fotografias.vista.Cliente;
-
+import com.mycompany.fotografias.controlador.ClienteDAO;
+import com.mycompany.fotografias.modelo.Cliente;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author maria
@@ -11,13 +15,19 @@ package com.mycompany.fotografias.vista.Cliente;
 public class VentanaBajasClientes extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaBajasClientes.class.getName());
-
+    private Cliente clienteEncontrado;
     /**
      * Creates new form VentanaBajasClientes
      */
     public VentanaBajasClientes() {
         initComponents();
         configurarTabulacion();
+        configurarComboTipoCliente();
+        bloquearCampos();
+        cargarTablaClientes();
+
+        btn_eliminar.addActionListener(e -> eliminarCliente());
+        btn_restablecer.addActionListener(e -> limpiarCampos());
     }
 
     /**
@@ -316,7 +326,7 @@ public class VentanaBajasClientes extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btn_buscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_buscarActionPerformed
-        // TODO add your handling code here:
+        buscarCliente();
     }//GEN-LAST:event_btn_buscarActionPerformed
 
     private void btn_regresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_regresarActionPerformed
@@ -367,6 +377,141 @@ public class VentanaBajasClientes extends javax.swing.JFrame {
         tabla_clientes.setNextFocusableComponent(caja_id_cliente);
 
         javax.swing.SwingUtilities.invokeLater(() -> caja_id_cliente.requestFocus());
+    }
+    
+    private void configurarComboTipoCliente() {
+        combo_tipo_cliente.setModel(
+                new javax.swing.DefaultComboBoxModel<>(
+                        new String[]{"Individual", "Corporativo"}));
+        combo_tipo_cliente.setSelectedIndex(-1);
+    }
+
+    private void bloquearCampos() {
+        caja_nombre.setEditable(false);
+        caja_primer_ap.setEditable(false);
+        caja_segundo_ap.setEditable(false);
+        caja_direccion.setEditable(false);
+        caja_telefono.setEditable(false);
+        caja_email.setEditable(false);
+        combo_tipo_cliente.setEnabled(false);
+        btn_eliminar.setEnabled(false);
+    }
+
+    private void buscarCliente() {
+        int idCliente;
+
+        try {
+            idCliente = Integer.parseInt(caja_id_cliente.getText().trim());
+
+            if (idCliente <= 0) {
+                throw new NumberFormatException();
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Escribe un ID de cliente válido.");
+            caja_id_cliente.requestFocus();
+            return;
+        }
+
+        clienteEncontrado = new ClienteDAO().obtenerClientePorId(idCliente);
+
+        if (clienteEncontrado == null) {
+            limpiarDatosCliente();
+            btn_eliminar.setEnabled(false);
+            JOptionPane.showMessageDialog(this,
+                    "No se encontró un cliente con ese ID.");
+            return;
+        }
+
+        caja_nombre.setText(clienteEncontrado.getNombre());
+        caja_primer_ap.setText(clienteEncontrado.getPrimerAp());
+        caja_segundo_ap.setText(clienteEncontrado.getSegundoAp() == null
+                ? "" : clienteEncontrado.getSegundoAp());
+        caja_direccion.setText(clienteEncontrado.getDireccion());
+        caja_telefono.setText(clienteEncontrado.getTelefono());
+        caja_email.setText(clienteEncontrado.getEmail());
+        combo_tipo_cliente.setSelectedItem(clienteEncontrado.getTipoCliente());
+
+        btn_eliminar.setEnabled(true);
+    }
+
+    private void eliminarCliente() {
+        if (clienteEncontrado == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Primero busca el cliente que quieres eliminar.");
+            return;
+        }
+
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Segura que quieres eliminar a "
+                + clienteEncontrado.getNombre() + " "
+                + clienteEncontrado.getPrimerAp()
+                + "?\nTambién se eliminarán sus consultas relacionadas.",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION);
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        boolean eliminado = new ClienteDAO()
+                .eliminarCliente(clienteEncontrado.getIdCliente());
+
+        if (eliminado) {
+            JOptionPane.showMessageDialog(this,
+                    "Cliente eliminado correctamente.");
+            limpiarCampos();
+            cargarTablaClientes();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "No se pudo eliminar el cliente.");
+        }
+    }
+
+    private void limpiarDatosCliente() {
+        caja_nombre.setText("");
+        caja_primer_ap.setText("");
+        caja_segundo_ap.setText("");
+        caja_direccion.setText("");
+        caja_telefono.setText("");
+        caja_email.setText("");
+        combo_tipo_cliente.setSelectedIndex(-1);
+    }
+
+    private void limpiarCampos() {
+        clienteEncontrado = null;
+        caja_id_cliente.setText("");
+        limpiarDatosCliente();
+        btn_eliminar.setEnabled(false);
+        caja_id_cliente.requestFocus();
+    }
+
+    private void cargarTablaClientes() {
+        DefaultTableModel modelo = new DefaultTableModel(
+                new String[]{"ID Cliente", "Nombre", "Primer Apellido",
+                    "Segundo Apellido", "Email", "Telefono", "Tipo Cliente"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        List<Cliente> clientes = new ClienteDAO().obtenerTodosLosClientes();
+
+        for (Cliente c : clientes) {
+            modelo.addRow(new Object[]{
+                c.getIdCliente(),
+                c.getNombre(),
+                c.getPrimerAp(),
+                c.getSegundoAp(),
+                c.getEmail(),
+                c.getTelefono(),
+                c.getTipoCliente()
+            });
+        }
+
+        tabla_clientes.setModel(modelo);
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_buscar;

@@ -3,7 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.fotografias.vista.Cliente;
-
+import com.mycompany.fotografias.controlador.ClienteDAO;
+import com.mycompany.fotografias.modelo.Cliente;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author maria
@@ -11,13 +15,20 @@ package com.mycompany.fotografias.vista.Cliente;
 public class VentanaCambiosClientes extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaCambiosClientes.class.getName());
-
+    private Cliente clienteEncontrado;
     /**
      * Creates new form VentanasCambiosClientes
      */
     public VentanaCambiosClientes() {
         initComponents();
         configurarTabulacion();
+        configurarComboTipoCliente();
+        habilitarCampos(false);
+        cargarTablaClientes();
+        
+        btn_buscar.addActionListener(e -> buscarCliente());
+        btn_guardar.addActionListener(e -> guardarCambios());
+        btn_restablecer.addActionListener(e -> limpiarCampos());
     }
 
     /**
@@ -385,6 +396,190 @@ public class VentanaCambiosClientes extends javax.swing.JFrame {
 
         javax.swing.SwingUtilities.invokeLater(() -> caja_id_cliente.requestFocus());
     }
+    
+    private void configurarComboTipoCliente() {
+        combo_tipo_cliente.setModel(
+                new javax.swing.DefaultComboBoxModel<>(
+                        new String[]{"Individual", "Corporativo"}));
+        combo_tipo_cliente.setSelectedIndex(-1);
+    }
+
+    private void habilitarCampos(boolean habilitar) {
+        caja_nombre.setEditable(habilitar);
+        caja_primer_ap.setEditable(habilitar);
+        caja_segundo_ap.setEditable(habilitar);
+        caja_direccion.setEditable(habilitar);
+        caja_telefono.setEditable(habilitar);
+        caja_email.setEditable(habilitar);
+        combo_tipo_cliente.setEnabled(habilitar);
+        btn_guardar.setEnabled(habilitar);
+        caja_id_cliente.setEditable(!habilitar);
+    }
+
+    private void buscarCliente() {
+        int idCliente;
+
+        try {
+            idCliente = Integer.parseInt(caja_id_cliente.getText().trim());
+
+            if (idCliente <= 0) {
+                throw new NumberFormatException();
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Escribe un ID de cliente valido.");
+            caja_id_cliente.requestFocus();
+            return;
+        }
+
+        clienteEncontrado = new ClienteDAO().obtenerClientePorId(idCliente);
+
+        if (clienteEncontrado == null) {
+            limpiarDatosCliente();
+            habilitarCampos(false);
+            JOptionPane.showMessageDialog(this,
+                    "No se encontro un cliente con ese ID.");
+            return;
+        }
+
+        caja_nombre.setText(clienteEncontrado.getNombre());
+        caja_primer_ap.setText(clienteEncontrado.getPrimerAp());
+        caja_segundo_ap.setText(clienteEncontrado.getSegundoAp() == null
+                ? "" : clienteEncontrado.getSegundoAp());
+        caja_direccion.setText(clienteEncontrado.getDireccion());
+        caja_telefono.setText(clienteEncontrado.getTelefono());
+        caja_email.setText(clienteEncontrado.getEmail());
+        combo_tipo_cliente.setSelectedItem(clienteEncontrado.getTipoCliente());
+
+        habilitarCampos(true);
+        caja_nombre.requestFocus();
+    }
+
+    private void guardarCambios() {
+        if (clienteEncontrado == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Primero busca el cliente que quieres modificar!!!.");
+            return;
+        }
+
+        String nombre = caja_nombre.getText().trim();
+        String primerAp = caja_primer_ap.getText().trim();
+        String segundoAp = caja_segundo_ap.getText().trim();
+        String direccion = caja_direccion.getText().trim();
+        String telefono = caja_telefono.getText().trim();
+        String email = caja_email.getText().trim();
+        String tipoCliente = String.valueOf(combo_tipo_cliente.getSelectedItem());
+
+        if (nombre.isEmpty() || primerAp.isEmpty() || direccion.isEmpty()
+                || telefono.isEmpty() || email.isEmpty()
+                || combo_tipo_cliente.getSelectedIndex() < 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Completa los campos obligatorios.");
+            return;
+        }
+
+        String soloLetras = "^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$";
+
+        if (!nombre.matches(soloLetras)
+                || !primerAp.matches(soloLetras)
+                || (!segundoAp.isEmpty() && !segundoAp.matches(soloLetras))) {
+            JOptionPane.showMessageDialog(this,
+                    "El nombre y los apellidos solo deben contener letras.");
+            return;
+        }
+
+        if (nombre.replace(" ", "").length() < 3
+                || primerAp.replace(" ", "").length() < 3
+                || (!segundoAp.isEmpty()
+                && segundoAp.replace(" ", "").length() < 3)) {
+            JOptionPane.showMessageDialog(this,
+                    "El nombre y los apellidos deben tener minimo 3 letras.");
+            return;
+        }
+
+        if (!telefono.matches("^[0-9]{10}$")) {
+            JOptionPane.showMessageDialog(this,
+                    "El telefono debe tener exactamente 10 digitos.");
+            return;
+        }
+
+        if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+            JOptionPane.showMessageDialog(this,
+                    "Escribe un correo electronico valido.");
+            return;
+        }
+
+        Cliente cliente = new Cliente();
+        cliente.setIdCliente(clienteEncontrado.getIdCliente());
+        cliente.setNombre(nombre);
+        cliente.setPrimerAp(primerAp);
+        cliente.setSegundoAp(segundoAp.isEmpty() ? null : segundoAp);
+        cliente.setDireccion(direccion);
+        cliente.setTelefono(telefono);
+        cliente.setEmail(email);
+        cliente.setTipoCliente(tipoCliente);
+
+        boolean modificado = new ClienteDAO().modificarCliente(cliente);
+
+        if (modificado) {
+            JOptionPane.showMessageDialog(this,
+                    "Cliente modificado correctamente.");
+            limpiarCampos();
+            cargarTablaClientes();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "No se pudo modificar el cliente. Revisa que el telefono y el correo no esten repetidos.");
+        }
+    }
+
+    private void limpiarDatosCliente() {
+        caja_nombre.setText("");
+        caja_primer_ap.setText("");
+        caja_segundo_ap.setText("");
+        caja_direccion.setText("");
+        caja_telefono.setText("");
+        caja_email.setText("");
+        combo_tipo_cliente.setSelectedIndex(-1);
+    }
+
+    private void limpiarCampos() {
+        clienteEncontrado = null;
+        caja_id_cliente.setText("");
+        limpiarDatosCliente();
+        habilitarCampos(false);
+        caja_id_cliente.requestFocus();
+    }
+
+    private void cargarTablaClientes() {
+        DefaultTableModel modelo = new DefaultTableModel(
+                new String[]{"ID Cliente", "Nombre", "Primer Apellido",
+                    "Segundo Apellido", "Direccion", "Email",
+                    "Telefono", "Tipo Cliente"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        List<Cliente> clientes = new ClienteDAO().obtenerTodosLosClientes();
+
+        for (Cliente c : clientes) {
+            modelo.addRow(new Object[]{
+                c.getIdCliente(),
+                c.getNombre(),
+                c.getPrimerAp(),
+                c.getSegundoAp(),
+                c.getDireccion(),
+                c.getEmail(),
+                c.getTelefono(),
+                c.getTipoCliente()
+            });
+        }
+
+        tabla_cliente.setModel(modelo);
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_buscar;
     private javax.swing.JButton btn_guardar;

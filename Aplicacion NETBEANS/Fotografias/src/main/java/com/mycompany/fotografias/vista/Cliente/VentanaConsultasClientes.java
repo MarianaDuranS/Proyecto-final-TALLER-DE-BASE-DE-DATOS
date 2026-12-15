@@ -3,7 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.fotografias.vista.Cliente;
-
+import com.mycompany.fotografias.controlador.ClienteDAO;
+import com.mycompany.fotografias.modelo.Cliente;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author maria
@@ -18,6 +23,11 @@ public class VentanaConsultasClientes extends javax.swing.JFrame {
     public VentanaConsultasClientes() {
         initComponents();
         configurarTabulacion();
+        configurarComboTipoCliente();
+        configurarRadios();
+        mostrarClientes(new ClienteDAO().obtenerTodosLosClientes());
+
+        btn_restablecer.addActionListener(e -> limpiarCampos());
     }
 
     /**
@@ -332,7 +342,7 @@ public class VentanaConsultasClientes extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_regresarActionPerformed
 
     private void btn_buscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_buscarActionPerformed
-        // TODO add your handling code here:
+        buscarClientes();
     }//GEN-LAST:event_btn_buscarActionPerformed
 
     /**
@@ -375,6 +385,212 @@ public class VentanaConsultasClientes extends javax.swing.JFrame {
         tabla_cliente.setNextFocusableComponent(caja_id_cliente);
 
         javax.swing.SwingUtilities.invokeLater(() -> caja_id_cliente.requestFocus());
+    }
+    
+    private void configurarComboTipoCliente() {
+        combo_tipo_cliente.setModel(
+                new javax.swing.DefaultComboBoxModel<>(
+                        new String[]{"Individual", "Corporativo"}));
+        combo_tipo_cliente.setSelectedIndex(-1);
+    }
+
+    private void configurarRadios() {
+        buttonGroup1.add(rbtn_id_cliente);
+        buttonGroup1.add(rbtn_nombre);
+        buttonGroup1.add(rbtn_primer_ap);
+        buttonGroup1.add(rbtn_segundo_ap);
+        buttonGroup1.add(rbtn_direccion);
+        buttonGroup1.add(rbtn_telefono);
+        buttonGroup1.add(rbtn_email);
+        buttonGroup1.add(rbtn_tipo_cliente);
+        buttonGroup1.add(radiobtn_mostrar_todos);
+
+        rbtn_id_cliente.addActionListener(e -> actualizarCampoActivo());
+        rbtn_nombre.addActionListener(e -> actualizarCampoActivo());
+        rbtn_primer_ap.addActionListener(e -> actualizarCampoActivo());
+        rbtn_segundo_ap.addActionListener(e -> actualizarCampoActivo());
+        rbtn_direccion.addActionListener(e -> actualizarCampoActivo());
+        rbtn_telefono.addActionListener(e -> actualizarCampoActivo());
+        rbtn_email.addActionListener(e -> actualizarCampoActivo());
+        rbtn_tipo_cliente.addActionListener(e -> actualizarCampoActivo());
+        radiobtn_mostrar_todos.addActionListener(e -> actualizarCampoActivo());
+
+        radiobtn_mostrar_todos.setSelected(true);
+        actualizarCampoActivo();
+    }
+
+    private void actualizarCampoActivo() {
+        caja_id_cliente.setEditable(rbtn_id_cliente.isSelected());
+        caja_nombre.setEditable(rbtn_nombre.isSelected());
+        caja_primer_ap.setEditable(rbtn_primer_ap.isSelected());
+        caja_segundo_ap.setEditable(rbtn_segundo_ap.isSelected());
+        caja_direccion.setEditable(rbtn_direccion.isSelected());
+        caja_telefono.setEditable(rbtn_telefono.isSelected());
+        caja_email.setEditable(rbtn_email.isSelected());
+        combo_tipo_cliente.setEnabled(rbtn_tipo_cliente.isSelected());
+
+        if (rbtn_id_cliente.isSelected()) {
+            caja_id_cliente.requestFocus();
+        } else if (rbtn_nombre.isSelected()) {
+            caja_nombre.requestFocus();
+        } else if (rbtn_primer_ap.isSelected()) {
+            caja_primer_ap.requestFocus();
+        } else if (rbtn_segundo_ap.isSelected()) {
+            caja_segundo_ap.requestFocus();
+        } else if (rbtn_direccion.isSelected()) {
+            caja_direccion.requestFocus();
+        } else if (rbtn_telefono.isSelected()) {
+            caja_telefono.requestFocus();
+        } else if (rbtn_email.isSelected()) {
+            caja_email.requestFocus();
+        } else if (rbtn_tipo_cliente.isSelected()) {
+            combo_tipo_cliente.requestFocus();
+        }
+    }
+
+    private void buscarClientes() {
+        List<Cliente> todos = new ClienteDAO().obtenerTodosLosClientes();
+
+        if (radiobtn_mostrar_todos.isSelected()) {
+            mostrarClientes(todos);
+            return;
+        }
+
+        String valor = "";
+
+        if (rbtn_id_cliente.isSelected()) {
+            valor = caja_id_cliente.getText().trim();
+        } else if (rbtn_nombre.isSelected()) {
+            valor = caja_nombre.getText().trim();
+        } else if (rbtn_primer_ap.isSelected()) {
+            valor = caja_primer_ap.getText().trim();
+        } else if (rbtn_segundo_ap.isSelected()) {
+            valor = caja_segundo_ap.getText().trim();
+        } else if (rbtn_direccion.isSelected()) {
+            valor = caja_direccion.getText().trim();
+        } else if (rbtn_telefono.isSelected()) {
+            valor = caja_telefono.getText().trim();
+        } else if (rbtn_email.isSelected()) {
+            valor = caja_email.getText().trim();
+        } else if (rbtn_tipo_cliente.isSelected()) {
+            if (combo_tipo_cliente.getSelectedIndex() < 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Selecciona un tipo de cliente.");
+                return;
+            }
+            valor = String.valueOf(combo_tipo_cliente.getSelectedItem());
+        }
+
+        if (valor.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Escribe el dato que quieres buscar.");
+            return;
+        }
+
+        if (rbtn_id_cliente.isSelected()) {
+            try {
+                if (Integer.parseInt(valor) <= 0) {
+                    throw new NumberFormatException();
+                }
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this,
+                        "Escribe un ID de cliente válido.");
+                return;
+            }
+        }
+
+        List<Cliente> resultados = new ArrayList<>();
+
+        for (Cliente c : todos) {
+            if (coincide(c, valor)) {
+                resultados.add(c);
+            }
+        }
+
+        mostrarClientes(resultados);
+
+        if (resultados.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "No se encontraron clientes con ese dato.");
+        }
+    }
+
+    private boolean coincide(Cliente c, String valor) {
+        String buscado = valor.toLowerCase();
+
+        if (rbtn_id_cliente.isSelected()) {
+            return c.getIdCliente() == Integer.parseInt(valor);
+        }
+        if (rbtn_nombre.isSelected()) {
+            return contiene(c.getNombre(), buscado);
+        }
+        if (rbtn_primer_ap.isSelected()) {
+            return contiene(c.getPrimerAp(), buscado);
+        }
+        if (rbtn_segundo_ap.isSelected()) {
+            return contiene(c.getSegundoAp(), buscado);
+        }
+        if (rbtn_direccion.isSelected()) {
+            return contiene(c.getDireccion(), buscado);
+        }
+        if (rbtn_telefono.isSelected()) {
+            return contiene(c.getTelefono(), buscado);
+        }
+        if (rbtn_email.isSelected()) {
+            return contiene(c.getEmail(), buscado);
+        }
+        if (rbtn_tipo_cliente.isSelected()) {
+            return c.getTipoCliente() != null
+                    && c.getTipoCliente().equalsIgnoreCase(valor);
+        }
+
+        return false;
+    }
+
+    private boolean contiene(String dato, String buscado) {
+        return dato != null && dato.toLowerCase().contains(buscado);
+    }
+
+    private void mostrarClientes(List<Cliente> clientes) {
+        DefaultTableModel modelo = new DefaultTableModel(
+                new String[]{"ID Cliente", "Nombre", "Primer Apellido",
+                    "Segundo Apellido", "Direccion", "Telefono",
+                    "Email", "Tipo Cliente"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        for (Cliente c : clientes) {
+            modelo.addRow(new Object[]{
+                c.getIdCliente(),
+                c.getNombre(),
+                c.getPrimerAp(),
+                c.getSegundoAp(),
+                c.getDireccion(),
+                c.getTelefono(),
+                c.getEmail(),
+                c.getTipoCliente()
+            });
+        }
+
+        tabla_cliente.setModel(modelo);
+    }
+
+    private void limpiarCampos() {
+        caja_id_cliente.setText("");
+        caja_nombre.setText("");
+        caja_primer_ap.setText("");
+        caja_segundo_ap.setText("");
+        caja_direccion.setText("");
+        caja_telefono.setText("");
+        caja_email.setText("");
+        combo_tipo_cliente.setSelectedIndex(-1);
+
+        radiobtn_mostrar_todos.setSelected(true);
+        actualizarCampoActivo();
+        mostrarClientes(new ClienteDAO().obtenerTodosLosClientes());
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_buscar;

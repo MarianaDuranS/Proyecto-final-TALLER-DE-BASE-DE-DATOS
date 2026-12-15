@@ -9,6 +9,7 @@ import com.mycompany.fotografias.modelo.Cliente;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.CallableStatement;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,11 +21,10 @@ public class ClienteDAO {
     
     //ALTAS
     public boolean agregarCliente(Cliente c) {
-        String sql = "INSERT INTO clientes (nombre, primer_ap, segundo_ap, direccion, telefono, email, tipo_cliente) "
-                   + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "{call sp_registrar_cliente(?, ?, ?, ?, ?, ?, ?)}";
         
         try (Connection conn = ConexionBD.getConexion();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+           CallableStatement pstmt = conn.prepareCall(sql)) {
 
             pstmt.setString(1, c.getNombre());
             pstmt.setString(2, c.getPrimerAp());
@@ -40,7 +40,8 @@ public class ClienteDAO {
             pstmt.setString(6, c.getEmail());
             pstmt.setString(7, c.getTipoCliente());
             
-            return pstmt.executeUpdate() > 0;
+            pstmt.execute();
+            return true;
 
         } catch (SQLException e) {
             System.out.println("Error al agregar cliente"+e.getMessage());
@@ -48,42 +49,79 @@ public class ClienteDAO {
         }
     }
     //BAJAS
-   public boolean eliminarCliente(int idCliente) {
-        String sql = "DELETE FROM clientes WHERE id_cliente = ?";
-        try (Connection conn = ConexionBD.getConexion();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setInt(1, idCliente);
-            return pstmt.executeUpdate() > 0;
+    public boolean eliminarCliente(int idCliente) {
+        String sqlConsultas = "DELETE FROM consultas WHERE id_cliente = ?";
+        String sqlCliente = "DELETE FROM clientes WHERE id_cliente = ?";
+
+        Connection conn = null;
+
+        try {
+            conn = ConexionBD.getConexion();
+            conn.setAutoCommit(false);
+
+            try (PreparedStatement pstmt = conn.prepareStatement(sqlConsultas)) {
+                pstmt.setInt(1, idCliente);
+                pstmt.executeUpdate();
+            }
+
+            int filas;
+            try (PreparedStatement pstmt = conn.prepareStatement(sqlCliente)) {
+                pstmt.setInt(1, idCliente);
+                filas = pstmt.executeUpdate();
+            }
+
+            if (filas == 0) {
+                conn.rollback();
+                return false;
+            }
+
+            conn.commit();
+            return true;
 
         } catch (SQLException e) {
-            System.out.println("Error al eliminar cliente" + e.getMessage());
+            try {
+                if (conn != null) {
+                    conn.rollback();
+                }
+            } catch (SQLException ex) {
+            }
+
+            System.out.println("Error al eliminar cliente: " + e.getMessage());
             return false;
+
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.setAutoCommit(true);
+                    conn.close();
+                }
+            } catch (SQLException e) {
+            }
         }
     }
     //CAMBIOS
     public boolean modificarCliente(Cliente c) {
-        String sql = "UPDATE clientes SET nombre = ?, primer_ap = ?, segundo_ap = ?, "
-                   + "direccion = ?, telefono = ?, email = ?, tipo_cliente = ? "
-                   + "WHERE id_cliente = ?";
+        String sql = "{call sp_actualizar_cliente(?, ?, ?, ?, ?, ?, ?, ?)}";
         try (Connection conn = ConexionBD.getConexion();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            CallableStatement pstmt = conn.prepareCall(sql)) {
 
-            pstmt.setString(1, c.getNombre());
-            pstmt.setString(2, c.getPrimerAp());
-            
+            pstmt.setInt(1, c.getIdCliente());
+            pstmt.setString(2, c.getNombre());
+            pstmt.setString(3, c.getPrimerAp());
+
             if (c.getSegundoAp() == null || c.getSegundoAp().trim().isEmpty()) {
-                pstmt.setNull(3, java.sql.Types.VARCHAR);
+                pstmt.setNull(4, java.sql.Types.VARCHAR);
             } else {
-                pstmt.setString(3, c.getSegundoAp());
+                pstmt.setString(4, c.getSegundoAp());
             }
-            
-            pstmt.setString(4, c.getDireccion());
-            pstmt.setString(5, c.getTelefono());
-            pstmt.setString(6, c.getEmail());
-            pstmt.setString(7, c.getTipoCliente());
-            pstmt.setInt(8, c.getIdCliente());
-            
-            return pstmt.executeUpdate() > 0;
+
+            pstmt.setString(5, c.getDireccion());
+            pstmt.setString(6, c.getTelefono());
+            pstmt.setString(7, c.getEmail());
+            pstmt.setString(8, c.getTipoCliente());
+
+            pstmt.execute();
+            return true;
 
         } catch (SQLException e) {
             System.err.println("Error al modificar cliente" + e.getMessage());
